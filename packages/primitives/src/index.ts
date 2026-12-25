@@ -106,6 +106,9 @@ export type {
   NavItemProps,
 } from './lib/NavList/NavList';
 
+export { SectionNav } from './lib/SectionNav/SectionNav';
+export type { SectionNavProps } from './lib/SectionNav/SectionNav';
+
 export { SiteHeader } from './lib/SiteHeader/SiteHeader';
 export type { SiteHeaderProps } from './lib/SiteHeader/SiteHeader';
 

@@ -32,7 +32,7 @@
   margin-inline-start: auto;
 }
 
-/* lg: keep in step with WIDE in SiteHeader.tsx. */
+/* lg: keep in step with WIDE in _util/MenuDrawer.tsx. */
 @media (min-width: 64rem) {
   .navigation {
     display: block;

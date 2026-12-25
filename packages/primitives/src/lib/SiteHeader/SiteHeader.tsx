@@ -1,16 +1,9 @@
-import {
-  forwardRef,
-  useEffect,
-  useRef,
-  type HTMLAttributes,
-  type MouseEvent,
-  type ReactNode,
-} from 'react';
+import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../_util/style';
 import { Container } from '../Container/Container';
-import { Drawer } from '../Drawer/Drawer';
 import { Icon } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
+import { MenuDrawer } from '../_util/MenuDrawer';
 import styles from './SiteHeader.module.css';
 
 export interface SiteHeaderProps extends Omit<
@@ -42,15 +35,6 @@ export interface SiteHeaderProps extends Omit<
   sticky?: boolean;
 }
 
-/** lg, where the stylesheet swaps the menu button for `navigation`. */
-const WIDE = '(min-width: 64rem)';
-
-/** A plain click on a link: a modified one opens a tab and leaves this page. */
-const followsLink = (event: MouseEvent): boolean =>
-  !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) &&
-  event.target instanceof Element &&
-  event.target.closest('a[href]') !== null;
-
 /**
  * SiteHeader — the `banner` of a site: brand, navigation and actions in one
  * bar, with the navigation moved into a `Drawer` below lg. Put a `SkipLink`
@@ -74,23 +58,6 @@ export const SiteHeader = forwardRef<HTMLElement, SiteHeaderProps>(
     },
     ref,
   ) {
-    const onMenuOpenChangeRef = useRef(onMenuOpenChange);
-    useEffect(() => {
-      onMenuOpenChangeRef.current = onMenuOpenChange;
-    });
-
-    // Grown to lg (a rotated tablet), the bar shows the navigation and hides
-    // the menu button, so an open drawer would have nothing to return to.
-    useEffect(() => {
-      if (!menuOpen || typeof window.matchMedia !== 'function') return;
-      const wide = window.matchMedia(WIDE);
-      const closeWhenWide = () => {
-        if (wide.matches) onMenuOpenChangeRef.current(false);
-      };
-      wide.addEventListener('change', closeWhenWide);
-      return () => wide.removeEventListener('change', closeWhenWide);
-    }, [menuOpen]);
-
     return (
       <>
         <header
@@ -115,18 +82,15 @@ export const SiteHeader = forwardRef<HTMLElement, SiteHeaderProps>(
             </div>
           </Container>
         </header>
-        <Drawer
+        <MenuDrawer
           open={menuOpen}
-          onClose={() => onMenuOpenChange(false)}
-          title={menuLabel}
+          onOpenChange={onMenuOpenChange}
+          label={menuLabel}
           closeLabel={closeMenuLabel}
           footer={menuFooter}
-          onClick={(event) => {
-            if (followsLink(event)) onMenuOpenChange(false);
-          }}
         >
           {menu}
-        </Drawer>
+        </MenuDrawer>
       </>
     );
   },

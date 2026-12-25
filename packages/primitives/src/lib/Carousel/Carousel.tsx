@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { Icon } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
+import { prefersReducedMotion } from '../_util/reducedMotion';
 import { gapClass, type Space } from '../_util/space';
 import { cx } from '../_util/style';
 import styles from './Carousel.module.css';
@@ -52,14 +53,6 @@ export interface CarouselProps extends Omit<
 interface Edges {
   atStart: boolean;
   atEnd: boolean;
-}
-
-function reducedMotion(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
 }
 
 /**
@@ -123,7 +116,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       const rtl = getComputedStyle(track).direction === 'rtl';
       const left = direction * track.clientWidth * (rtl ? -1 : 1);
       if (typeof track.scrollBy === 'function') {
-        const behavior = reducedMotion() ? 'auto' : 'smooth';
+        const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
         track.scrollBy({ left, behavior });
       } else {
         track.scrollLeft += left;
