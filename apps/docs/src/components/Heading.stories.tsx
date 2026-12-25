@@ -23,6 +23,8 @@ const meta: Meta<typeof Heading> = {
         'h2',
         'h1',
         'display',
+        'statement',
+        'hero',
       ],
       description: 'Visual size, independent of the level. Defaults by level.',
     },

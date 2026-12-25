@@ -313,6 +313,49 @@ for (const theme of [undefined, ...manifest.themes]) {
   }
 }
 
+// --- Status colors: text passes AA on its tint and on both surfaces ---
+for (const theme of [undefined, ...manifest.themes]) {
+  const mode = theme?.name ?? 'light';
+  for (const status of ['success', 'warning', 'danger', 'info']) {
+    const fg = rgba(valueIn(`--ds-${status}-fg`, theme));
+    assert.equal(fg[3], 1, `${mode} --ds-${status}-fg is not opaque`);
+    for (const bg of [
+      `--ds-${status}-soft`,
+      '--ds-surface',
+      '--ds-surface-raised',
+    ]) {
+      const ratio = contrast(fg, rgba(valueIn(bg, theme)));
+      assert.ok(
+        ratio >= 4.5,
+        `${mode} --ds-${status}-fg is ${ratio.toFixed(2)}:1 on ${bg} (AA needs 4.5)`,
+      );
+    }
+  }
+}
+
+// Secondary text steps stay distinct and readable on the page and on cards.
+for (const theme of [undefined, ...manifest.themes]) {
+  const mode = theme?.name ?? 'light';
+  const steps = ['secondary', 'soft', 'muted'].map((s) => `--ds-text-${s}`);
+  assert.equal(
+    new Set(steps.map((name) => valueIn(name, theme))).size,
+    3,
+    `${mode} secondary text steps share a color`,
+  );
+  for (const name of steps.slice(1)) {
+    for (const bg of ['--ds-surface', '--ds-surface-raised']) {
+      const ratio = contrast(
+        rgba(valueIn(name, theme)),
+        rgba(valueIn(bg, theme)),
+      );
+      assert.ok(
+        ratio >= 4.5,
+        `${mode} ${name} is ${ratio.toFixed(2)}:1 on ${bg} (AA needs 4.5)`,
+      );
+    }
+  }
+}
+
 // --- Illustration palette (garden leaves, petals, cat coats) ---
 // [name, light, dark | undefined when unchanged]; a value that is a palette
 // color references it, so the illustration follows the palette.
@@ -374,5 +417,31 @@ assert.match(
   /'illustrationCoatBlack': Color\(0xFF0B0F0B\)/,
   'dart dark illustration override missing',
 );
+
+// --- Large type, motion and strong border ---
+for (const name of [
+  '--ds-size-statement',
+  '--ds-size-hero',
+  '--ds-tracking-hero',
+  '--ds-ease-out',
+  '--ds-duration-base',
+]) {
+  assert.ok(entry(name), `${name} missing`);
+}
+
+// --ds-border-strong outlines a control, so it needs 3:1 on both surfaces.
+for (const theme of [undefined, ...manifest.themes]) {
+  const mode = theme?.name ?? 'light';
+  for (const surface of ['--ds-surface', '--ds-surface-raised']) {
+    const bg = rgba(valueIn(surface, theme));
+    const [r, g, b, a] = rgba(valueIn('--ds-border-strong', theme));
+    const line = [r, g, b].map((c, i) => c * a + bg[i] * (1 - a));
+    const ratio = contrast(line, bg);
+    assert.ok(
+      ratio >= 3,
+      `${mode} --ds-border-strong is ${ratio.toFixed(2)}:1 on ${surface} (needs 3)`,
+    );
+  }
+}
 
 console.log('✓ @thijulio/biome-tokens output verified');

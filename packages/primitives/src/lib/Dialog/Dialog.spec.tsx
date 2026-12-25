@@ -666,4 +666,48 @@ describe('Dialog', () => {
       expect(onClose).not.toHaveBeenCalled();
     });
   });
+
+  describe('closeOnOverlayClick', () => {
+    const renderOpen = (closeOnOverlayClick?: boolean) => {
+      const onClose = jest.fn();
+      render(
+        <Dialog
+          closeLabel="Close"
+          open
+          title="Details"
+          onClose={onClose}
+          closeOnOverlayClick={closeOnOverlayClick}
+        >
+          <input aria-label="Name" />
+        </Dialog>,
+      );
+      const dialog = screen.getByRole('dialog');
+      return { onClose, dialog, overlay: dialog.parentElement as HTMLElement };
+    };
+    const press = (down: Element, up: Element) => {
+      fireEvent.mouseDown(down);
+      fireEvent.click(up);
+    };
+
+    test('is off by default: a press outside keeps the dialog', () => {
+      const { onClose, overlay } = renderOpen();
+      press(overlay, overlay);
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
+    test('closes on a press outside the panel, not inside it', () => {
+      const { onClose, overlay, dialog } = renderOpen(true);
+      press(dialog, dialog);
+      expect(onClose).not.toHaveBeenCalled();
+      press(overlay, overlay);
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    // Selecting text and letting go past the edge fires the click on the overlay.
+    test('stays open when the press began inside the panel', () => {
+      const { onClose, overlay } = renderOpen(true);
+      press(screen.getByLabelText('Name'), overlay);
+      expect(onClose).not.toHaveBeenCalled();
+    });
+  });
 });

@@ -39,6 +39,7 @@
   "leading": {
     "tight": { "value": "0.94" },
     "snug": { "value": "1.1" },
+    "heading": { "value": "1.15" },
     "normal": { "value": "1.5" },
     "relaxed": { "value": "1.62" }
   },

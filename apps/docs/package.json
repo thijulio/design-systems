@@ -39,7 +39,8 @@
           "exodus-react:build",
           "faune-css:build",
           "faune-react:build",
-          "primitives:build"
+          "primitives:build",
+          "pet-icons:build"
         ],
         "inputs": [
           "default",
@@ -64,7 +65,8 @@
           "exodus-react:build",
           "faune-css:build",
           "faune-react:build",
-          "primitives:build"
+          "primitives:build",
+          "pet-icons:build"
         ],
         "inputs": [
           "default",
@@ -93,6 +95,7 @@
     "@thijulio/faune-css": "*",
     "@thijulio/faune-react": "*",
     "@thijulio/faune-tokens": "*",
+    "@thijulio/pet-icons": "*",
     "@thijulio/primitives": "*"
   }
 }

@@ -1,0 +1,47 @@
+.header {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border-block-end: 1px solid var(--ds-border-subtle);
+}
+
+/* Above page content raised to 1 (Table's sticky cells, Carousel's controls),
+   below every overlay. */
+.sticky {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-4);
+  min-height: 3.5rem;
+  padding-block: var(--ds-space-1);
+}
+
+.navigation {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-inline-start: auto;
+}
+
+/* lg: keep in step with WIDE in _util/MenuDrawer.tsx. */
+@media (min-width: 64rem) {
+  .navigation {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* Two classes, so it beats the IconButton's own display. */
+  .menuButton.menuButton {
+    display: none;
+  }
+}

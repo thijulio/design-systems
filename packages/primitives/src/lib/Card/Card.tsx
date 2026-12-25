@@ -14,7 +14,15 @@ export interface CardPaddingSpace {
 }
 export type CardSurface = 'raised' | 'flat' | 'sunken' | 'dashed';
 export type CardTone =
-  'neutral' | 'accent' | 'info' | 'success' | 'warning' | 'danger' | 'inverse';
+  | 'neutral'
+  | 'accent'
+  | 'highlight'
+  | 'support'
+  | 'info'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'inverse';
 export type CardElement = 'div' | 'section' | 'article' | 'li' | 'aside';
 export type CardHeadingLevel = 2 | 3 | 4 | 5 | 6;
 
@@ -29,7 +37,10 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   padding?: CardPadding | CardPaddingSpace;
   /** raised (default: border + shadow), flat, sunken or dashed. */
   surface?: CardSurface;
-  /** Tinted panel. neutral (default) keeps the surface as is. */
+  /**
+   * Tinted panel. neutral (default) keeps the surface as is; highlight and
+   * support are category colors with no status meaning.
+   */
   tone?: CardTone;
   /** Root element; the visual is the same. */
   as?: CardElement;
@@ -70,6 +81,8 @@ const SURFACE_CLASS: Record<CardSurface, string | undefined> = {
 const TONE_CLASS: Record<CardTone, string | undefined> = {
   neutral: undefined,
   accent: styles.toneAccent,
+  highlight: styles.toneHighlight,
+  support: styles.toneSupport,
   info: styles.toneInfo,
   success: styles.toneSuccess,
   warning: styles.toneWarning,
@@ -123,6 +136,8 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
   const sectioned = hasHeader || sectionedProp;
   const padClass = paddingClass(padding, pad);
   const inverse = tone === 'inverse';
+  // Muted text falls below 4.5:1 on the category tints.
+  const tinted = tone === 'highlight' || tone === 'support';
 
   return (
     <Element
@@ -132,6 +147,7 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
       className={cx(
         styles.card,
         !sectioned && padClass,
+        padding === 'sm' && styles.compact,
         SURFACE_CLASS[surface],
         TONE_CLASS[tone],
         interactive && styles.interactive,
@@ -162,7 +178,7 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
                 {hasDescription && (
                   <Text
                     size="body-sm"
-                    tone={inverse ? 'inverse-muted' : 'muted'}
+                    tone={inverse ? 'inverse-muted' : tinted ? 'soft' : 'muted'}
                   >
                     {description}
                   </Text>

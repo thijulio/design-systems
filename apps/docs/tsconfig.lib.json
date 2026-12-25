@@ -15,6 +15,9 @@
       "path": "../../packages/primitives/tsconfig.lib.json"
     },
     {
+      "path": "../../packages/pet-icons/tsconfig.lib.json"
+    },
+    {
       "path": "../../packages/exodus/react/tsconfig.lib.json"
     },
     {

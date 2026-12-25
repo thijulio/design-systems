@@ -53,6 +53,11 @@ describe('Text', () => {
     );
   });
 
+  it.each(['statement', 'hero'] as const)('maps the %s size', (size) => {
+    render(<Text size={size}>Big</Text>);
+    expect(screen.getByText('Big')).toHaveClass(styles[size]);
+  });
+
   it('maps the measure and leaves it off by default', () => {
     const { rerender } = render(<Text>Prose</Text>);
     const p = screen.getByText('Prose');

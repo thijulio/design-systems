@@ -137,4 +137,30 @@ describe('Card header', () => {
     expect(screen.getByText('Body').parentElement).toBe(card);
     expect(card).toHaveClass('padLg');
   });
+
+  it('tightens the corner of small cards only, sectioned or not', () => {
+    render(
+      <>
+        <Card data-testid="small" padding="sm" />
+        <Card data-testid="titled" padding="sm" title="Title" />
+        <Card data-testid="large" padding="lg" />
+      </>,
+    );
+    expect(screen.getByTestId('small')).toHaveClass('compact');
+    expect(screen.getByTestId('titled')).toHaveClass('compact');
+    expect(screen.getByTestId('large')).not.toHaveClass('compact');
+  });
+
+  it('tints category cards and keeps their description readable', () => {
+    render(
+      <>
+        <Card data-testid="a" tone="highlight" title="A" description="One" />
+        <Card data-testid="b" tone="support" title="B" description="Two" />
+      </>,
+    );
+    expect(screen.getByTestId('a')).toHaveClass('toneHighlight');
+    expect(screen.getByTestId('b')).toHaveClass('toneSupport');
+    expect(screen.getByText('One')).toHaveClass('toneSoft');
+    expect(screen.getByText('Two')).toHaveClass('toneSoft');
+  });
 });

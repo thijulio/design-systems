@@ -13,10 +13,12 @@
     "body-sm": { "value": "0.8438rem" },
     "body": { "value": "0.9375rem" },
     "lead": { "value": "1.125rem" },
-    "h3": { "value": "1rem" },
+    "h3": { "value": "1.125rem" },
     "h2": { "value": "1.3125rem" },
     "h1": { "value": "1.6875rem" },
-    "display": { "value": "2.375rem" }
+    "display": { "value": "2.375rem" },
+    "statement": { "value": "clamp(1.75rem, 1rem + 2.9vw, 3.5rem)" },
+    "hero": { "value": "clamp(2.75rem, 1.2rem + 6.4vw, 6.25rem)" }
   },
   "weight": {
     "regular": { "value": "400" },
@@ -32,6 +34,7 @@
   },
   "tracking": {
     "tight": { "value": "-0.025em" },
-    "snug": { "value": "-0.01em" }
+    "snug": { "value": "-0.01em" },
+    "hero": { "value": "-0.045em" }
   }
 }

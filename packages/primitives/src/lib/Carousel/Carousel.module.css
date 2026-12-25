@@ -3,6 +3,17 @@
   position: relative;
 }
 
+/* A header above the overlay controls. An absolute child of a grid is placed
+   in its grid area, so the controls centre on the track's row alone. */
+.headed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--ds-space-2);
+}
+.headed > :is(.control, .track) {
+  grid-area: 2 / 1;
+}
+
 .control {
   position: absolute;
   inset-block-start: 50%;
@@ -20,7 +31,7 @@
 }
 
 /* Chevrons point the reading direction. */
-.carousel:dir(rtl) .control svg {
+.carousel:dir(rtl) :is(.control, .controls) svg {
   transform: scaleX(-1);
 }
 
@@ -46,6 +57,43 @@
 .scroll > * {
   flex: none;
   scroll-snap-align: start;
+}
+
+/* `itemWidth`. */
+.sized > * {
+  width: var(--ds-carousel-item-width, auto);
+}
+
+/* `controls="outside"`: one row for the header and the controls. */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-4);
+  min-height: 3rem;
+  margin-block-end: var(--ds-space-2);
+}
+.header {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.controls {
+  display: flex;
+  flex: none;
+  gap: var(--ds-space-2);
+  margin-inline-start: auto;
+}
+/* No controls to clear at the sides. The room the slides get for their
+   shadow and focus ring is taken back, so they line up with the header. */
+.outside .track {
+  padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-10);
+  margin: 0 calc(-1 * var(--ds-space-2)) calc(-1 * var(--ds-space-8));
+}
+.outside .scroll {
+  scroll-padding-inline: var(--ds-space-2);
+  scrollbar-width: none;
+}
+.outside .scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .g0 {

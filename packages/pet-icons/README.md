@@ -1,0 +1,110 @@
+# @thijulio/pet-icons
+
+Cat and dog icons for React: 37 breeds with their coats, and 39 generic pet
+glyphs. Brand-agnostic like `@thijulio/primitives`, but pet-specific, so it is
+its own package.
+
+```tsx
+import '@thijulio/pet-icons/styles.css';
+import { GoldenRetrieverIcon, PawIcon } from '@thijulio/pet-icons';
+
+<GoldenRetrieverIcon coat="cream" size={96} label="Golden retriever" />
+<PawIcon variant="duotone" />
+```
+
+![Breeds in color, line and tone, and the duotone glyphs](./preview.png)
+
+## Two families
+
+| Family | Grid | `variant`                            | Default size |
+| ------ | ---- | ------------------------------------ | ------------ |
+| Breeds | 96   | `color` (default), `tone`, `line`    | 48           |
+| Glyphs | 24   | `line` (default), `duotone`, `solid` | 20           |
+
+- Every icon has its own component (`BeagleIcon`, `VaccineIcon`), typed with its
+  own coats. Importing one drops the rest from the bundle.
+- `BreedIcon breed="beagle"` and `GlyphIcon name="vaccine"` pick by name at run
+  time, for icons that come from data. Each bundles its whole family. Check a
+  value you do not control against `BREED_NAMES` / `GLYPH_NAMES` first; an
+  unknown `coat` falls back to the breed's first one.
+- `breeds[name]` gives a breed's `species` and `coats`, for pickers.
+- Without `label` an icon is decorative (`aria-hidden`). The package ships no
+  copy: pass translated text.
+- `tone`, `line` and every glyph inherit `currentColor`. `color` breeds use
+  fixed illustration colours, and `backdrop={false}` removes their tile.
+- `duotone` tints with half-strength `--ds-accent`; override it with
+  `--ds-pet-icon-accent`. Without a brand stylesheet it renders as `line`.
+- For motion, target `[data-part]`: `head`, `body`, `ear-left`, `ear-right`,
+  `eye`, `pupil`, `tongue`, `bow` (`color` only: the others are masks).
+
+## Dogs
+
+| `breed`              | Portuguese           | `coat`                                                                                    |
+| -------------------- | -------------------- | ----------------------------------------------------------------------------------------- |
+| `caramelo`           | Vira-lata caramelo   | `caramel` (Caramelo), `black` (Pretinho), `white` (Branquinho)                            |
+| `golden-retriever`   | Golden retriever     | `golden` (Dourado), `cream` (Creme), `red` (Avermelhado)                                  |
+| `labrador-retriever` | Labrador             | `chocolate` (Chocolate), `yellow` (Amarelo), `black` (Preto)                              |
+| `beagle`             | Beagle               | `tricolor` (Tricolor), `lemon` (Limão)                                                    |
+| `corgi`              | Corgi                | `red` (Ruivo), `tricolor` (Tricolor), `sand` (Areia)                                      |
+| `siberian-husky`     | Husky siberiano      | `gray` (Cinza), `black` (Preto), `copper` (Cobre)                                         |
+| `german-shepherd`    | Pastor alemão        | `black-saddle` (Capa preta), `black` (Preto), `white` (Branco)                            |
+| `border-collie`      | Border collie        | `black` (Preto), `red` (Vermelho), `blue-merle` (Blue merle)                              |
+| `dalmatian`          | Dálmata              | `black` (Preto), `liver` (Fígado)                                                         |
+| `pug`                | Pug                  | `apricot` (Abricó), `black` (Preto)                                                       |
+| `french-bulldog`     | Buldogue francês     | `blue` (Azul), `fawn` (Fulvo), `brindle` (Tigrado)                                        |
+| `poodle`             | Poodle               | `apricot` (Abricó), `white` (Branco), `black` (Preto)                                     |
+| `dachshund`          | Salsicha (dachshund) | `black-and-tan` (Preto e castanho), `red` (Vermelho), `cream` (Creme)                     |
+| `yorkshire-terrier`  | Yorkshire            | `blue-and-tan` (Azul e fogo), `parti` (Parti)                                             |
+| `schnauzer`          | Schnauzer            | `salt-and-pepper` (Sal e pimenta), `black` (Preto)                                        |
+| `shih-tzu`           | Shih tzu             | `gold-and-white` (Dourado e branco), `black-and-white` (Preto e branco), `liver` (Fígado) |
+| `german-spitz`       | Spitz alemão         | `orange` (Laranja), `white` (Branco), `black` (Preto)                                     |
+| `shiba-inu`          | Shiba inu            | `red` (Vermelho), `black-and-tan` (Preto e castanho), `cream` (Creme)                     |
+| `rottweiler`         | Rottweiler           | `classic` (Clássico)                                                                      |
+| `pit-bull`           | Pit bull             | `blue` (Azul), `brown` (Marrom), `black` (Preto)                                          |
+| `pinscher`           | Pinscher             | `black-and-tan` (Preto e castanho), `red` (Vermelho)                                      |
+| `maltese`            | Maltês               | `white` (Branco)                                                                          |
+
+## Cats
+
+| `breed`             | Portuguese        | `coat`                                                  |
+| ------------------- | ----------------- | ------------------------------------------------------- |
+| `tabby`             | Vira-lata rajado  | `orange` (Laranja), `gray` (Cinza), `brown` (Marrom)    |
+| `siamese`           | Siamês            | `seal` (Seal), `blue` (Blue), `lilac` (Lilac)           |
+| `tuxedo`            | Frajola           | `black` (Preto), `gray` (Cinza), `orange` (Laranja)     |
+| `calico`            | Tricolor (calico) | `classic` (Clássica), `dilute` (Diluída)                |
+| `british-shorthair` | British shorthair | `blue` (Azul), `cream` (Creme), `chocolate` (Chocolate) |
+| `persian`           | Persa             | `cream` (Creme), `white` (Branco), `gray` (Cinza)       |
+| `maine-coon`        | Maine coon        | `brown` (Marrom), `silver` (Prata), `red` (Vermelho)    |
+| `bengal`            | Bengal            | `golden` (Dourado), `snow` (Neve), `silver` (Prata)     |
+| `ragdoll`           | Ragdoll           | `blue` (Blue), `seal` (Seal)                            |
+| `sphynx`            | Sphynx            | `pink` (Rosado), `gray` (Cinza), `bicolor` (Bicolor)    |
+| `scottish-fold`     | Scottish fold     | `gray` (Cinza), `cream` (Creme), `white` (Branco)       |
+| `abyssinian`        | Abissínio         | `ruddy` (Ruddy), `blue` (Azul), `fawn` (Fulvo)          |
+| `russian-blue`      | Azul russo        | `blue` (Azul)                                           |
+| `turkish-angora`    | Angorá            | `white` (Branco)                                        |
+| `bombay`            | Bombaim           | `black` (Preto)                                         |
+
+## Glyphs
+
+`cat` (Gato), `dog` (Cachorro), `cat-and-dog` (Gato e cachorro), `cat-sitting` (Gato sentado), `dog-sitting` (Cachorro sentado), `cat-standing` (Gato em pé), `dog-standing` (Cachorro em pé), `cat-sleeping` (Gato dormindo), `dog-lying` (Cachorro deitado), `paw` (Pata), `paw-heart` (Amor por pets), `bone` (Osso), `fish` (Peixe), `bowl` (Ração), `ball` (Bolinha), `yarn` (Novelo), `collar` (Coleira), `kennel` (Casinha), `carrier` (Transporte), `vaccine` (Vacina), `bath` (Banho), `scale` (Peso), `award` (Premiado), `vet` (Veterinário), `scissors` (Tosa), `pedigree` (Pedigree), `adoption` (Adoção), `microchip` (Microchip), `male` (Macho), `female` (Fêmea), `home` (Início), `heart` (Favorito), `search` (Busca), `calendar` (Agenda), `bell` (Aviso), `chat` (Conversa), `map-pin` (Local), `camera` (Foto), `shield` (Verificado).
+
+## Image files
+
+`svg/` holds every icon as a standalone file, for places React does not reach
+(Figma, e-mail, print): `svg/dogs/beagle/tricolor-color.svg`,
+`svg/cats/bengal/silver-line.svg`, `svg/glyphs/duotone/paw.svg`. Breeds also have
+a `-line-small` file with a heavier outline, for 32px and below. The folder is in
+the repo, not in the npm package.
+
+The files are generated: change the component, then run
+`nx run pet-icons:export-svg`. `verify-svg` fails when they are out of date.
+
+## Adding an icon
+
+1. Breed: `src/lib/breeds/NameIcon.ts`, `defineBreed` plus `createBreedIcon`.
+   Draw through the `pen` it receives, on the 96 grid, so the three variants come
+   from one drawing. Glyph: `src/lib/glyphs/NameIcon.ts`, on the 24 grid.
+2. Register it in the family's `registry.ts` and export it from `src/index.ts`.
+   The specs fail when a registered icon has no exported component.
+3. `nx run pet-icons:export-svg`, then
+   `nx run-many -t test typecheck lint verify-tree-shaking verify-svg --projects=pet-icons`.

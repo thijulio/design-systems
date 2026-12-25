@@ -27,9 +27,11 @@ h1 {
   font-size: var(--size-xl);
 }
 h2 {
+  line-height: var(--leading-heading);
   font-size: var(--size-lg);
 }
 h3 {
+  line-height: var(--leading-snug);
   font-size: var(--size-md);
 }
 

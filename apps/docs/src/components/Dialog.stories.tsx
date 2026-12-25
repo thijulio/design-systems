@@ -17,7 +17,8 @@ const meta: Meta<typeof Dialog> = {
   argTypes: {
     open: { description: 'Whether the dialog is shown (controlled).' },
     onClose: {
-      description: 'Called by the close control and on Escape.',
+      description:
+        'Called by the close control, on Escape and on `closeOnOverlayClick`.',
     },
     title: { description: 'Visible title; names the dialog.' },
     description: {
@@ -31,6 +32,10 @@ const meta: Meta<typeof Dialog> = {
     },
     closeLabel: {
       description: 'Accessible name of the close control (no default copy).',
+    },
+    closeOnOverlayClick: {
+      control: 'boolean',
+      description: 'Also close on a press outside the panel (default false).',
     },
     initialFocusRef: {
       description:

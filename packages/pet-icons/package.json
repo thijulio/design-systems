@@ -1,0 +1,87 @@
+{
+  "name": "@thijulio/pet-icons",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/index.css"
+  },
+  "nx": {
+    "name": "pet-icons",
+    "tags": [
+      "scope:shared"
+    ],
+    "targets": {
+      "typecheck": {
+        "inputs": [
+          "default",
+          "{workspaceRoot}/tsconfig.base.json",
+          "^production",
+          {
+            "externalDependencies": [
+              "typescript"
+            ]
+          }
+        ]
+      },
+      "verify-tree-shaking": {
+        "command": "node tools/verify-tree-shaking.mjs {projectRoot} BeagleIcon bengal,pug,paw",
+        "dependsOn": [
+          "build"
+        ],
+        "cache": true,
+        "inputs": [
+          "production",
+          "^production",
+          "{workspaceRoot}/tools/verify-tree-shaking.mjs"
+        ],
+        "outputs": []
+      },
+      "export-svg": {
+        "command": "node {projectRoot}/export-svg.mjs",
+        "dependsOn": [
+          "build"
+        ]
+      },
+      "verify-svg": {
+        "command": "node {projectRoot}/export-svg.mjs --check",
+        "dependsOn": [
+          "build"
+        ],
+        "cache": true,
+        "inputs": [
+          "production",
+          "^production",
+          "{projectRoot}/export-svg.mjs",
+          "{projectRoot}/svg/**/*"
+        ],
+        "outputs": []
+      }
+    }
+  },
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thijulio/design-systems.git",
+    "directory": "packages/pet-icons"
+  }
+}

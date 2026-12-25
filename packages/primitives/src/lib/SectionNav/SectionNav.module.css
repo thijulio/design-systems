@@ -1,0 +1,169 @@
+/* Zero specificity, so a class on the bar sets its colours in any stylesheet
+   order. The items are `NavItem`s, which read `--ds-nav-*`. */
+:where(.root) {
+  --ds-section-nav-bg: var(--ds-surface);
+  --ds-section-nav-fg: var(--ds-text);
+  --ds-section-nav-fg-soft: var(--ds-text-soft);
+}
+.root {
+  --ds-nav-fg: var(--ds-section-nav-fg-soft);
+  --ds-nav-fg-hover: var(--ds-section-nav-fg);
+  --ds-nav-fg-current: var(--ds-section-nav-fg);
+  --ds-nav-focus: var(--ds-section-nav-fg);
+  --ds-section-nav-tint: color-mix(
+    in srgb,
+    var(--ds-section-nav-fg) 13%,
+    transparent
+  );
+  position: sticky;
+  inset-block-start: 0;
+  /* Above page content raised to 1, below a sticky SiteHeader's menu. */
+  z-index: 2;
+  background: var(--ds-section-nav-bg);
+  color: var(--ds-section-nav-fg);
+  font-family: var(--ds-font-ui);
+  transition:
+    background-color var(--ds-duration-base) var(--ds-ease-out),
+    color var(--ds-duration-base) var(--ds-ease-out);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: 3.75rem;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--ds-space-1);
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.list {
+  display: flex;
+  flex: none;
+  gap: var(--ds-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The track clips what leaves it, so the focus ring is drawn inside. */
+.list > li > * {
+  min-height: 2.75rem;
+  padding-inline: var(--ds-space-4);
+  border-radius: var(--ds-radius-full);
+  font-size: var(--ds-size-body);
+  white-space: nowrap;
+}
+.list > li > *:focus-visible {
+  outline-offset: -3px;
+}
+/* Before the indicator is measured (and without scripts) the item draws it. */
+.track:not(.measured) .list > li > [aria-current='page'] {
+  background: var(--ds-section-nav-tint);
+}
+
+.indicator {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--ds-section-nav-width, 0);
+  height: 2.75rem;
+  margin-block: auto;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-section-nav-tint);
+  transform: translateX(var(--ds-section-nav-x, 0));
+  /* Painted over the links, which still take the press. */
+  pointer-events: none;
+  transition:
+    transform var(--ds-duration-base) var(--ds-ease-out),
+    width var(--ds-duration-base) var(--ds-ease-out);
+}
+
+/* Below lg only a bar with nothing else in it has room for the identity. */
+.identity {
+  display: none;
+}
+.identityAlone {
+  display: block;
+  flex: none;
+}
+
+.action {
+  flex: none;
+}
+/* Without items it is the only thing in the track, at its end. */
+.track > .action:first-child {
+  margin-inline-start: auto;
+}
+
+/* Two classes, so these beat the Button's own colours. */
+.menuButton.menuButton {
+  flex: none;
+  min-height: 2.75rem;
+  color: var(--ds-section-nav-fg);
+}
+.menuButton.menuButton:hover {
+  background: var(--ds-section-nav-tint);
+}
+.menuButton.menuButton:focus-visible {
+  outline-color: var(--ds-section-nav-fg);
+}
+
+/* lg: keep in step with WIDE in _util/MenuDrawer.tsx. */
+@media (min-width: 64rem) {
+  .menuButton.menuButton {
+    display: none;
+  }
+
+  /* Folded away, not only transparent, so the items start at the page edge.
+     `visibility` takes a link in it out of the tab order. */
+  .identity {
+    display: block;
+    flex: none;
+    max-width: 0;
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    white-space: nowrap;
+    transition:
+      max-width var(--ds-duration-base) var(--ds-ease-out),
+      opacity var(--ds-duration-base) var(--ds-ease-out),
+      visibility 0s var(--ds-duration-base);
+  }
+  .identityShown {
+    max-width: 16rem;
+    /* Room for a focus ring, which `overflow` would cut. */
+    padding: var(--ds-space-1);
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  .action {
+    position: sticky;
+    inset-inline-end: 0;
+    margin-inline-start: auto;
+    padding-inline-start: var(--ds-space-3);
+    background: var(--ds-section-nav-bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .indicator,
+  .identity {
+    transition: none;
+  }
+}

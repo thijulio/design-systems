@@ -106,6 +106,12 @@ export type {
   NavItemProps,
 } from './lib/NavList/NavList';
 
+export { SectionNav } from './lib/SectionNav/SectionNav';
+export type { SectionNavProps } from './lib/SectionNav/SectionNav';
+
+export { SiteHeader } from './lib/SiteHeader/SiteHeader';
+export type { SiteHeaderProps } from './lib/SiteHeader/SiteHeader';
+
 // Feedback
 export { Alert } from './lib/Alert/Alert';
 export type { AlertProps, AlertTone, AlertLive } from './lib/Alert/Alert';
@@ -158,6 +164,14 @@ export type { ToastProps, ToastTone } from './lib/Toast/Toast';
 export { ToastViewport } from './lib/ToastViewport/ToastViewport';
 export type { ToastViewportProps } from './lib/ToastViewport/ToastViewport';
 
+export { MediaCard, MediaCardSkeleton } from './lib/MediaCard/MediaCard';
+export type {
+  MediaCardProps,
+  MediaCardRatio,
+  MediaCardHeadingLevel,
+  MediaCardSkeletonProps,
+} from './lib/MediaCard/MediaCard';
+
 // Actions
 export { IconButton } from './lib/IconButton/IconButton';
 export type {
@@ -187,6 +201,9 @@ export type { CarouselProps } from './lib/Carousel/Carousel';
 // Overlays and disclosure
 export { Dialog } from './lib/Dialog/Dialog';
 export type { DialogProps, DialogSize } from './lib/Dialog/Dialog';
+
+export { Drawer } from './lib/Drawer/Drawer';
+export type { DrawerProps, DrawerSide } from './lib/Drawer/Drawer';
 
 export { ThemeScope, useThemeScope } from './lib/ThemeScope/ThemeScope';
 export type {

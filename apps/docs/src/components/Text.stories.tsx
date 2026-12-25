@@ -11,6 +11,8 @@ const SIZES = [
   'h2',
   'h1',
   'display',
+  'statement',
+  'hero',
 ] as const;
 
 // Tones meant for text on the page background. Placeholder, disabled and the

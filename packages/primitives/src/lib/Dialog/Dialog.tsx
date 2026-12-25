@@ -30,7 +30,7 @@ export interface DialogProps extends Omit<
   'title' | 'role' | 'children'
 > {
   open: boolean;
-  /** Called by the close control and on Escape (unless a control inside called `preventDefault()`). */
+  /** Called by the close control, on `closeOnOverlayClick` and on Escape (unless a control inside called `preventDefault()`). */
   onClose: () => void;
   /** Visible title; it names the dialog (`aria-labelledby`). */
   title: ReactNode;
@@ -42,6 +42,11 @@ export interface DialogProps extends Omit<
   size?: DialogSize;
   /** Accessible name of the always-present close control. Required: no default copy. */
   closeLabel: string;
+  /**
+   * Also close on a press outside the panel. Off by default, so a stray press
+   * does not drop what was typed.
+   */
+  closeOnOverlayClick?: boolean;
   /** Element to focus on open; defaults to the first tabbable control (the close button). */
   initialFocusRef?: RefObject<HTMLElement | null>;
   role?: 'dialog' | 'alertdialog';
@@ -175,6 +180,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
     footer,
     size = 'md',
     closeLabel,
+    closeOnOverlayClick = false,
     initialFocusRef,
     role = 'dialog',
     className,
@@ -187,6 +193,9 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
   const titleId = useId();
   const descriptionId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
+  // Where the press began: a text selection let go past the edge ends in a
+  // click on the overlay, and must not close.
+  const pressedOverlay = useRef(false);
   const setRefs = useMemo(() => composeRefs(dialogRef, ref), [ref]);
   const isClient = useIsClient();
   const visible = open && isClient;
@@ -209,7 +218,21 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
 
   return createPortal(
     <ThemeScopeContext.Provider value={contentScope}>
-      <div className={styles.overlay}>
+      <div
+        className={styles.overlay}
+        onMouseDown={(event) => {
+          pressedOverlay.current = event.target === event.currentTarget;
+        }}
+        onClick={(event) => {
+          if (
+            closeOnOverlayClick &&
+            pressedOverlay.current &&
+            event.target === event.currentTarget
+          ) {
+            onClose();
+          }
+        }}
+      >
         <div
           ref={setRefs}
           role={role}

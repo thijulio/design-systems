@@ -1,0 +1,231 @@
+/* The paper: the raised surface with a little of the tint, more of it towards
+   the bottom corner. The colour of the shadow follows the tint too. */
+.card {
+  --ds-media-card-paper: color-mix(
+    in srgb,
+    var(--ds-media-card-tint, var(--ds-text-disabled)) 5%,
+    var(--ds-surface-raised)
+  );
+  --ds-media-card-deep: color-mix(
+    in srgb,
+    var(--ds-media-card-tint, var(--ds-text-disabled)) 20%,
+    var(--ds-surface-raised)
+  );
+  --ds-media-card-corner: var(--ds-media-card-radius, var(--ds-radius-2xl));
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  container: ds-media-card / inline-size;
+  border-radius: var(--ds-media-card-corner);
+  background: var(--ds-surface-raised)
+    linear-gradient(
+      170deg,
+      var(--ds-media-card-paper) 45%,
+      var(--ds-media-card-deep)
+    );
+  box-shadow: var(--ds-shadow-md);
+  color: var(--ds-text);
+}
+
+/* Fine diagonal lines, fading in towards the bottom corner. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(
+        in srgb,
+        var(--ds-media-card-tint, var(--ds-text-disabled)) 34%,
+        transparent
+      )
+      0 1px,
+    transparent 1px 9px
+  );
+  mask-image: linear-gradient(145deg, transparent 48%, currentcolor);
+  opacity: 0.55;
+}
+
+/* Apart from the card's own shadow, which a flat brand sets to `none`: `none`
+   cannot be listed with others. Such a brand replaces this one as well. */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: var(
+    --ds-media-card-glow,
+    inset 0 -2px 0
+      color-mix(
+        in srgb,
+        var(--ds-media-card-tint, var(--ds-text-disabled)) 26%,
+        transparent
+      ),
+    0 18px 34px -14px
+      color-mix(
+        in srgb,
+        var(--ds-media-card-tint, var(--ds-text-disabled)) 45%,
+        transparent
+      )
+  );
+  pointer-events: none;
+}
+
+.media {
+  flex: none;
+  margin: var(--ds-space-2) var(--ds-space-2) 0;
+  aspect-ratio: var(--ds-media-card-ratio, 6/5);
+  border-radius: calc(var(--ds-media-card-corner) - var(--ds-space-2));
+  overflow: hidden;
+  background: var(--ds-media-card-deep);
+}
+.media > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
+}
+.lines {
+  gap: var(--ds-space-2);
+}
+
+/* Grows with the card, between two steps of the scale. */
+.title {
+  margin: 0;
+  font-family: var(--ds-font-display);
+  font-size: clamp(var(--ds-size-lead), 7.5cqi, var(--ds-size-h2));
+  font-weight: var(--ds-weight-bold);
+  letter-spacing: var(--ds-tracking-tight);
+  line-height: var(--ds-leading-snug);
+  overflow-wrap: anywhere;
+}
+.title a {
+  color: inherit;
+  text-decoration: none;
+}
+/* The link covers the card. Nothing between the two may be positioned. */
+.title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--ds-media-card-corner);
+}
+.title a:focus-visible {
+  outline: none;
+}
+.title a:focus-visible::after {
+  outline: 3px solid var(--ds-focus);
+  outline-offset: 3px;
+}
+
+.description {
+  color: var(--ds-text-soft);
+  font-size: var(--ds-size-body);
+  line-height: var(--ds-leading-normal);
+}
+
+/* Over the link, but only its controls take the press. */
+.footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-1) var(--ds-space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--ds-space-1);
+  pointer-events: none;
+}
+.footer :is(a, button) {
+  pointer-events: auto;
+}
+
+.badge {
+  position: absolute;
+  inset-block-start: var(--ds-space-4);
+  inset-inline-start: var(--ds-space-4);
+  max-width: calc(100% - 5rem);
+  padding: var(--ds-space-1) var(--ds-space-3);
+  /* A pill on one line, a rounded box when a long text wraps. */
+  border-radius: 1rem;
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+  font-family: var(--ds-font-ui);
+  font-size: var(--ds-size-body-sm);
+  font-weight: var(--ds-weight-semibold);
+  line-height: var(--ds-leading-snug);
+  pointer-events: none;
+}
+
+.action {
+  position: absolute;
+  inset-block-start: var(--ds-space-3);
+  inset-inline-end: var(--ds-space-3);
+  z-index: 2;
+}
+
+/* A narrow card (two to a phone's row) gives the image its whole width. */
+@container ds-media-card (max-width: 14.5rem) {
+  .media {
+    margin: 0;
+    border-radius: var(--ds-media-card-corner) var(--ds-media-card-corner) 0 0;
+  }
+  .body {
+    padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-3);
+    gap: 0;
+  }
+  .description {
+    font-size: var(--ds-size-body-sm);
+  }
+  .badge {
+    inset-block-start: var(--ds-space-2);
+    inset-inline-start: var(--ds-space-2);
+    max-width: calc(100% - 4rem);
+    padding-inline: var(--ds-space-2);
+    font-size: var(--ds-size-caption);
+  }
+  .action {
+    inset-block-start: var(--ds-space-1);
+    inset-inline-end: var(--ds-space-1);
+  }
+}
+
+.interactive,
+.interactive .media > * {
+  transition: transform var(--ds-duration-base) var(--ds-ease-out);
+}
+@media (hover: hover) {
+  .interactive:hover {
+    transform: translateY(-5px);
+  }
+  .interactive:hover .media > * {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive,
+  .interactive .media > * {
+    transition: none;
+  }
+  .interactive:hover,
+  .interactive:hover .media > * {
+    transform: none;
+  }
+}
