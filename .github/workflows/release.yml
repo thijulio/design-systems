@@ -167,12 +167,14 @@ jobs:
       # The one exclusion is a project that has no release tag at all: it was
       # never versioned, so its placeholder version (biome-vue's 0.0.0, #24)
       # isn't in the registry and would go out as a side effect of releasing
-      # something else. Its own first release tags it, which includes it here.
+      # something else. Its own first release tags it, which includes it here. A
+      # dry run creates no tag, so there it counts when `projects` names it.
       - name: nx release publish
         run: |
           projects=()
           for project in $(jq -r '.release.projects[]' nx.json); do
-            if [[ -n "$(git tag --list "${project}@*")" ]]; then
+            if [[ -n "$(git tag --list "${project}@*")" ]] ||
+              [[ "$DRY_RUN" == true && ",$RELEASE_PROJECTS," == *",$project,"* ]]; then
               projects+=("$project")
             else
               echo "::notice::Not publishing ${project}: it has never been released (no ${project}@* tag)."
@@ -185,6 +187,8 @@ jobs:
           list=$(IFS=,; echo "${projects[*]}")
           npx nx release publish "--projects=$list" ${{ inputs.first_release && '--first-release' || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
         env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          RELEASE_PROJECTS: ${{ inputs.projects }}
           # Repo .npmrc reads _authToken=${NODE_AUTH_TOKEN}; GITHUB_TOKEN carries
           # packages:write for this repo's GitHub Packages registry.
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
