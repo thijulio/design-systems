@@ -22,7 +22,8 @@ private npm packages under the `@thijulio` scope.
 - **Exodus** (`packages/exodus/*`, tag `scope:exodus`) — the professional / work
   system consumed by the Pet Management Platform (PMP) and future client work.
   Product-grade: Hanken Grotesk, warm-stone neutrals, fixed status tones, and
-  three swappable accent themes (Sage default / Clay / Harbor) via `[data-theme]`.
+  three swappable accent themes (Sage default / Clay / Harbor) via `[data-theme]`,
+  each in light and dark via `[data-mode="dark"]`.
 - **Faune** (`packages/faune/*`, tag `scope:faune`) — the warm, founder-led
   cat-sitting brand (Maison Féline). Editorial serif (Newsreader) + Inter, deep
   teal ink, coral accent, generous rounded radii. Light-first (no theme overlays
@@ -72,7 +73,7 @@ packages/
   core/            @thijulio/core — Style Dictionary token build harness (scope:core)
   fonts/           @thijulio/fonts — webfont self-hosting build + verify (scope:core)
   primitives/      @thijulio/primitives — Button, Card, Tag, Badge, Avatar, Input (+Textarea, Select), Eyebrow (scope:shared)
-  pet-icons/       @thijulio/pet-icons — cat/dog breed icons + pet glyphs (scope:shared; private, unreleased)
+  pet-icons/       @thijulio/pet-icons — cat/dog breed icons + pet glyphs (scope:shared)
   primitives-web-components/  @thijulio/primitives-web-components — Stencil tj-button, tj-input (scope:shared; private, ADR-0001 spike)
   biome/
     tokens/        @thijulio/biome-tokens — SD JSON → tokens.css (+ .js/.d.ts)
@@ -202,8 +203,9 @@ plus `themes: [{ name, selector, tokens }]`.
   (`expectCompleteColorCatalog`) instead asserts WCAG AA for every text element
   against its effective background, compositing translucent text, after
   checking the brand's `--ds-*` vars resolved (it throws on a translucent
-  background rather than guess). Biome's catalog also runs in dark mode
-  (`ColorsDark`, test-only via `!dev`). Don't disable the axe rule elsewhere.
+  background rather than guess). Biome's and Exodus's catalogs also run in
+  dark mode (`ColorsDark`, test-only via `!dev`), and `storybook:exodus-dark`
+  runs the shared `Components/…` stories, axe included, in Exodus dark. Don't disable the axe rule elsewhere.
 
 ## Package conventions
 
@@ -290,7 +292,7 @@ release `biome-vue`; their class maps land in `dist/_styles/`. React props becom
 props + same-named slots (`ReactNode` → slot), `onChange` → `v-model`, `forwardRef`
 → the root element (`$el`), `displayName` → `defineOptions({ name })`.
 
-The Biome, Exodus, Faune and primitives packages are published to GitHub
+The Biome, Exodus, Faune, primitives and pet-icons packages are published to GitHub
 Packages (`private: false`, `publishConfig`, `files: ["dist"]`); their current
 versions are the `<pkg>@<version>` git tags. `core` and `fonts` stay private
 and build-only (tokens build with `core`, css packages with `fonts`). Nothing

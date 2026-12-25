@@ -1,7 +1,7 @@
 {
   "name": "@thijulio/pet-icons",
   "version": "0.0.0",
-  "private": true,
+  "private": false,
   "type": "module",
   "files": [
     "dist"
@@ -30,6 +30,11 @@
     "tags": [
       "scope:shared"
     ],
+    "release": {
+      "version": {
+        "fallbackCurrentVersionResolver": "disk"
+      }
+    },
     "targets": {
       "typecheck": {
         "inputs": [
@@ -77,6 +82,9 @@
         "outputs": []
       }
     }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   },
   "license": "UNLICENSED",
   "repository": {
