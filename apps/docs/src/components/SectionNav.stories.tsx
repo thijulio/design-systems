@@ -58,7 +58,7 @@ const meta: Meta<typeof SectionNav> = {
     },
     onMenuOpenChange: {
       description:
-        'Called by the menu button, the close control, Escape, a followed link, and when the screen grows to lg.',
+        'Called by the menu button, the close control, Escape, a press outside the drawer, a followed link, and when the screen grows to lg.',
     },
     menuLabel: {
       description: 'Names the menu button and titles the drawer.',

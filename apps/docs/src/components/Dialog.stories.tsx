@@ -17,7 +17,8 @@ const meta: Meta<typeof Dialog> = {
   argTypes: {
     open: { description: 'Whether the dialog is shown (controlled).' },
     onClose: {
-      description: 'Called by the close control and on Escape.',
+      description:
+        'Called by the close control, on Escape and on `closeOnOverlayClick`.',
     },
     title: { description: 'Visible title; names the dialog.' },
     description: {

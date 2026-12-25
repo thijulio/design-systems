@@ -1,6 +1,11 @@
 /* The controls float over the track's padded sides, half outside the root. */
-.carousel {
+.carousel,
+.stage {
   position: relative;
+}
+/* Under a header. */
+.stage {
+  margin-block-start: var(--ds-space-2);
 }
 
 .control {

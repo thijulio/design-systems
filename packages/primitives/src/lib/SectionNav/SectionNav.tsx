@@ -27,8 +27,8 @@ type SectionNavMenuProps =
       /** Whether the menu drawer is shown (controlled). */
       menuOpen: boolean;
       /**
-       * Called by the menu button, the close control, Escape, a link followed
-       * inside the drawer, and when the screen grows to lg.
+       * Called by the menu button, the close control, Escape, a press outside
+       * the drawer, a link followed in it, and when the screen grows to lg.
        */
       onMenuOpenChange: (open: boolean) => void;
       /** Names the menu button and titles the drawer. Required: no default copy. */

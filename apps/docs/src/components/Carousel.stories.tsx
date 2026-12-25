@@ -158,6 +158,36 @@ export const OutsideControls: Story = {
   },
 };
 
+// The default controls stay centred on the slides, whatever is above them.
+export const OverlayWithHeader: Story = {
+  render: () => (
+    <div style={{ maxInlineSize: '40rem' }}>
+      <Carousel
+        previousLabel="Previous items"
+        nextLabel="Next items"
+        itemWidth="12rem"
+        header={<Heading level={2}>Latest members</Heading>}
+      >
+        {NAMES.map((name) => (
+          <Card key={name} padding="md">
+            {name}
+          </Card>
+        ))}
+      </Carousel>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const middle = (element: Element) => {
+      const box = element.getBoundingClientRect();
+      return box.top + box.height / 2;
+    };
+    const next = canvas.getByRole('button', { name: 'Next items' });
+    const track = canvas.getByText('Ada').parentElement as HTMLElement;
+    await expect(Math.abs(middle(next) - middle(track))).toBeLessThan(1);
+  },
+};
+
 export const EverythingFits: Story = {
   render: () => <Outside names={NAMES.slice(0, 2)} />,
   play: async ({ canvasElement }) => {

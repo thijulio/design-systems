@@ -16,7 +16,8 @@ const meta: Meta<typeof Drawer> = {
   argTypes: {
     open: { description: 'Whether the drawer is shown (controlled).' },
     onClose: {
-      description: 'Called by the close control and on Escape.',
+      description:
+        'Called by the close control, on Escape and on a press outside.',
     },
     title: { description: 'Visible title; names the drawer.' },
     description: {

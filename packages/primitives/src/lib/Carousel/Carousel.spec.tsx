@@ -203,6 +203,25 @@ describe('Carousel', () => {
       expect(screen.getByRole('heading')).toBeInTheDocument();
     });
 
+    // The track's own box stays the same size, so no resize reports them.
+    it('brings them back when slides that do not fit arrive later', async () => {
+      const carousel = (slides: string[]) => (
+        <Carousel previousLabel="Previous" nextLabel="Next" controls="outside">
+          {slides.map((slide) => (
+            <p key={slide}>{slide}</p>
+          ))}
+        </Carousel>
+      );
+      stubLayout(300, 300);
+      const { rerender } = render(carousel(['One']));
+      expect(screen.queryByRole('button')).toBeNull();
+
+      stubLayout(900, 300);
+      rerender(carousel(['One', 'Two', 'Three']));
+
+      expect(await screen.findAllByRole('button')).toHaveLength(2);
+    });
+
     it('keeps them in paged mode, where the caller owns the position', () => {
       stubLayout(300, 300);
       render(

@@ -108,22 +108,37 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       const max = track.scrollWidth - track.clientWidth;
       // RTL tracks report a negative scrollLeft.
       const offset = Math.abs(track.scrollLeft);
-      setEdges({ atStart: offset <= 1, atEnd: offset >= max - 1 });
+      const next = { atStart: offset <= 1, atEnd: offset >= max - 1 };
+      setEdges((prev) =>
+        prev.atStart === next.atStart && prev.atEnd === next.atEnd
+          ? prev
+          : next,
+      );
     }, []);
 
     useEffect(() => {
       const track = trackRef.current;
       if (paged || !track) return undefined;
-      measure();
-      track.addEventListener('scroll', measure, { passive: true });
-      const observer =
+      const sizes =
         typeof ResizeObserver === 'undefined'
           ? undefined
           : new ResizeObserver(measure);
-      observer?.observe(track);
+      // Slides that arrive late, or grow as their image loads, change what
+      // there is to scroll but not the track's own size.
+      const watchSlides = () => {
+        sizes?.disconnect();
+        sizes?.observe(track);
+        for (const slide of Array.from(track.children)) sizes?.observe(slide);
+        measure();
+      };
+      watchSlides();
+      const slides = new MutationObserver(watchSlides);
+      slides.observe(track, { childList: true });
+      track.addEventListener('scroll', measure, { passive: true });
       return () => {
         track.removeEventListener('scroll', measure);
-        observer?.disconnect();
+        slides.disconnect();
+        sizes?.disconnect();
       };
     }, [paged, measure]);
 
@@ -186,42 +201,61 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       </>
     );
 
-    return (
+    const trackElement = (
       <div
-        ref={ref}
-        {...props}
-        className={cx(styles.carousel, outside && styles.outside, className)}
+        ref={trackRef}
+        // A scrolling track takes focus so the keyboard can scroll it.
+        tabIndex={paged ? undefined : 0}
+        className={cx(
+          styles.track,
+          !paged && styles.scroll,
+          !paged && gapClass(styles, gap),
+          trackStyle && styles.sized,
+          trackClassName,
+        )}
+        style={trackStyle}
       >
-        {outside ? (
-          (hasHeader || !everythingFits) && (
+        {children}
+      </div>
+    );
+
+    if (outside) {
+      return (
+        <div
+          ref={ref}
+          {...props}
+          className={cx(styles.carousel, styles.outside, className)}
+        >
+          {(hasHeader || !everythingFits) && (
             <div className={styles.bar}>
               {hasHeader && <div className={styles.header}>{header}</div>}
               {!everythingFits && (
                 <div className={styles.controls}>{buttons}</div>
               )}
             </div>
-          )
+          )}
+          {trackElement}
+        </div>
+      );
+    }
+
+    return (
+      <div ref={ref} {...props} className={cx(styles.carousel, className)}>
+        {hasHeader ? (
+          <>
+            {header}
+            {/* The controls centre on the track, not on the header too. */}
+            <div className={styles.stage}>
+              {buttons}
+              {trackElement}
+            </div>
+          </>
         ) : (
           <>
-            {hasHeader && <div className={styles.header}>{header}</div>}
             {buttons}
+            {trackElement}
           </>
         )}
-        <div
-          ref={trackRef}
-          // A scrolling track takes focus so the keyboard can scroll it.
-          tabIndex={paged ? undefined : 0}
-          className={cx(
-            styles.track,
-            !paged && styles.scroll,
-            !paged && gapClass(styles, gap),
-            trackStyle && styles.sized,
-            trackClassName,
-          )}
-          style={trackStyle}
-        >
-          {children}
-        </div>
       </div>
     );
   },
