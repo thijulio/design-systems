@@ -418,4 +418,30 @@ assert.match(
   'dart dark illustration override missing',
 );
 
+// --- Large type, motion and strong border ---
+for (const name of [
+  '--ds-size-statement',
+  '--ds-size-hero',
+  '--ds-tracking-hero',
+  '--ds-ease-out',
+  '--ds-duration-base',
+]) {
+  assert.ok(entry(name), `${name} missing`);
+}
+
+// --ds-border-strong outlines a control, so it needs 3:1 on both surfaces.
+for (const theme of [undefined, ...manifest.themes]) {
+  const mode = theme?.name ?? 'light';
+  for (const surface of ['--ds-surface', '--ds-surface-raised']) {
+    const bg = rgba(valueIn(surface, theme));
+    const [r, g, b, a] = rgba(valueIn('--ds-border-strong', theme));
+    const line = [r, g, b].map((c, i) => c * a + bg[i] * (1 - a));
+    const ratio = contrast(line, bg);
+    assert.ok(
+      ratio >= 3,
+      `${mode} --ds-border-strong is ${ratio.toFixed(2)}:1 on ${surface} (needs 3)`,
+    );
+  }
+}
+
 console.log('✓ @thijulio/biome-tokens output verified');

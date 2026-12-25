@@ -26,6 +26,7 @@
     "on-highlight": { "value": "{n.900}" },
     "on-warning": { "value": "{n.900}" },
     "border": { "value": "{n.300}" },
+    "border-strong": { "value": "{n.500}" },
     "border-inverse": { "value": "{n.700}" },
     "border-subtle": { "value": "{n.200}" },
     "focus": { "value": "{accent}" },
@@ -60,6 +61,7 @@
     "leading-normal": { "value": "{leading.normal}" },
     "leading-relaxed": { "value": "{leading.normal}" },
     "tracking-display": { "value": "{tracking.tight}" },
+    "tracking-hero": { "value": "{tracking.hero}" },
     "tracking-tight": { "value": "{tracking.tight}" },
     "tracking-normal": { "value": "0em" },
     "tracking-label": { "value": "{tracking.snug}" },
@@ -72,6 +74,8 @@
     "size-h2": { "value": "{text.h2}" },
     "size-h1": { "value": "{text.h1}" },
     "size-display": { "value": "{text.display}" },
+    "size-statement": { "value": "{text.statement}" },
+    "size-hero": { "value": "{text.hero}" },
     "space-1": { "value": "{space.1}" },
     "space-2": { "value": "{space.2}" },
     "space-3": { "value": "{space.3}" },
@@ -98,6 +102,8 @@
     "shadow-sm": { "value": "{shadow.sm}" },
     "shadow-md": { "value": "{shadow.md}" },
     "shadow-lg": { "value": "{shadow.lg}" },
+    "ease-out": { "value": "{ease.out}" },
+    "duration-base": { "value": "{duration.base}" },
     "z-overlay": { "value": "1000" },
     "z-toast": { "value": "1100" }
   }

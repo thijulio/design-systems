@@ -3,7 +3,16 @@ import { cx } from '../_util/style';
 import styles from './Text.module.css';
 
 export type TextSize =
-  'caption' | 'body-sm' | 'body' | 'lead' | 'h3' | 'h2' | 'h1' | 'display';
+  | 'caption'
+  | 'body-sm'
+  | 'body'
+  | 'lead'
+  | 'h3'
+  | 'h2'
+  | 'h1'
+  | 'display'
+  | 'statement'
+  | 'hero';
 
 export type TextTone =
   | 'default'
@@ -58,6 +67,8 @@ const SIZE_CLASS: Record<TextSize, string> = {
   h2: styles.h2,
   h1: styles.h1,
   display: styles.display,
+  statement: styles.statement,
+  hero: styles.hero,
 };
 
 const TONE_CLASS: Record<TextTone, string> = {

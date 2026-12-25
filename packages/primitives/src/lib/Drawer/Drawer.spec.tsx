@@ -67,6 +67,31 @@ describe('Drawer', () => {
     expect(opener).toHaveFocus();
   });
 
+  test('closes on a press outside the panel unless told not to', () => {
+    const onClose = jest.fn();
+    const drawer = (props: { closeOnOverlayClick?: boolean }) => (
+      <Drawer
+        closeLabel="Close"
+        open
+        title="Filters"
+        onClose={onClose}
+        {...props}
+      />
+    );
+    const pressOutside = () => {
+      const overlay = screen.getByRole('dialog').parentElement as HTMLElement;
+      fireEvent.mouseDown(overlay);
+      fireEvent.click(overlay);
+    };
+    const { rerender } = render(drawer({}));
+    pressOutside();
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    rerender(drawer({ closeOnOverlayClick: false }));
+    pressOutside();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   test('forwards the ref, className and data attributes to the panel', () => {
     const ref = createRef<HTMLDivElement>();
     render(

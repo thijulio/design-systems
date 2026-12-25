@@ -9,7 +9,7 @@
   height: 100%;
   max-height: none;
   border-radius: 0;
-  animation: ds-drawer-in 220ms ease-out;
+  animation: ds-drawer-in var(--ds-duration-base) var(--ds-ease-out);
 }
 
 .start {

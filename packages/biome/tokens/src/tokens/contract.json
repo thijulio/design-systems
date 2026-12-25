@@ -26,6 +26,7 @@
     "on-highlight": { "value": "{bm.ink}" },
     "on-warning": { "value": "{bm.ink}" },
     "border": { "value": "{border}" },
+    "border-strong": { "value": "{bm.stone}" },
     "border-inverse": { "value": "{bm.hairline-dk}" },
     "border-subtle": { "value": "{border}" },
     "focus": { "value": "{focus}" },
@@ -68,7 +69,10 @@
     "size-h2": { "value": "{size.lg}" },
     "size-h1": { "value": "{size.xl}" },
     "size-display": { "value": "{size.2xl}" },
+    "size-statement": { "value": "{size.2xl}" },
+    "size-hero": { "value": "{size.display}" },
     "tracking-display": { "value": "{tracking.display}" },
+    "tracking-hero": { "value": "{tracking.display}" },
     "tracking-tight": { "value": "{tracking.tight}" },
     "tracking-normal": { "value": "0em" },
     "tracking-label": { "value": "{tracking.label}" },
@@ -95,6 +99,8 @@
     "shadow-sm": { "value": "none" },
     "shadow-md": { "value": "none" },
     "shadow-lg": { "value": "none" },
+    "ease-out": { "value": "{ease.out}" },
+    "duration-base": { "value": "{dur.fast}" },
     "z-overlay": { "value": "1000" },
     "z-toast": { "value": "1100" }
   }

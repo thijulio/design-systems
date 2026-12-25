@@ -217,4 +217,47 @@ assert.equal(
   'clay manifest value missing',
 );
 
+// --- Large type, motion and strong border ---
+for (const name of [
+  '--ds-size-statement',
+  '--ds-size-hero',
+  '--ds-tracking-hero',
+  '--ds-ease-out',
+  '--ds-duration-base',
+]) {
+  assert.ok(entry(name), `${name} missing`);
+}
+
+// --ds-border-strong outlines a control, so it needs 3:1 on both surfaces.
+const rgba = (value) => {
+  const hex = /^#([0-9a-f]{6})$/i.exec(value);
+  if (hex) {
+    return [0, 2, 4].map((i) => parseInt(hex[1].slice(i, i + 2), 16)).concat(1);
+  }
+  const fn =
+    /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(
+      value,
+    );
+  assert.ok(fn, `unparseable color ${value}`);
+  return [+fn[1], +fn[2], +fn[3], fn[4] === undefined ? 1 : +fn[4]];
+};
+const luminance = (rgb) => {
+  const [r, g, b] = rgb.map((c) => {
+    const s = c / 255;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+for (const surface of ['--ds-surface', '--ds-surface-raised']) {
+  const bg = rgba(entry(surface).value);
+  const [r, g, b, a] = rgba(entry('--ds-border-strong').value);
+  const line = [r, g, b].map((c, i) => c * a + bg[i] * (1 - a));
+  const [hi, lo] = [luminance(line), luminance(bg)].sort((x, y) => y - x);
+  const ratio = (hi + 0.05) / (lo + 0.05);
+  assert.ok(
+    ratio >= 3,
+    `--ds-border-strong is ${ratio.toFixed(2)}:1 on ${surface} (needs 3)`,
+  );
+}
+
 console.log('✓ @thijulio/exodus-tokens output verified');

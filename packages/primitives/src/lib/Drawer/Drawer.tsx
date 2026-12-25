@@ -8,6 +8,8 @@ export type DrawerSide = 'start' | 'end';
 
 export interface DrawerProps extends Omit<DialogProps, 'size'> {
   side?: DrawerSide;
+  /** Close on a press outside the panel. Default true. */
+  closeOnOverlayClick?: boolean;
 }
 
 const SIDE_CLASS: Record<DrawerSide, string> = {
@@ -21,13 +23,14 @@ const SIDE_CLASS: Record<DrawerSide, string> = {
  * theme and the always-present close control are the Dialog's.
  */
 export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
-  { side = 'end', className, ...props },
+  { side = 'end', closeOnOverlayClick = true, className, ...props },
   ref,
 ) {
   return (
     <Dialog
       ref={ref}
       {...props}
+      closeOnOverlayClick={closeOnOverlayClick}
       className={cx(styles.drawer, SIDE_CLASS[side], className)}
     />
   );

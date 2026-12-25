@@ -44,6 +44,19 @@
   line-height: var(--ds-leading-tight);
   letter-spacing: var(--ds-tracking-display);
 }
+/* Fluid sizes for landing pages: a section's one big line, and the page's. */
+.statement {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-size-statement);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: var(--ds-tracking-display);
+}
+.hero {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-size-hero);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: var(--ds-tracking-hero);
+}
 
 /* Tones */
 .toneDefault {

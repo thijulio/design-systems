@@ -93,6 +93,9 @@
     "border": {
       "value": "{line}"
     },
+    "border-strong": {
+      "value": "{ink-placeholder}"
+    },
     "border-inverse": {
       "value": "{light-line}"
     },
@@ -198,6 +201,9 @@
     "tracking-display": {
       "value": "{tracking.display}"
     },
+    "tracking-hero": {
+      "value": "{tracking.display}"
+    },
     "tracking-tight": {
       "value": "{tracking.tight}"
     },
@@ -232,6 +238,12 @@
       "value": "{text.h1}"
     },
     "size-display": {
+      "value": "{text.display}"
+    },
+    "size-statement": {
+      "value": "{text.h1}"
+    },
+    "size-hero": {
       "value": "{text.display}"
     },
     "space-1": {
@@ -302,6 +314,12 @@
     },
     "shadow-lg": {
       "value": "{shadow.lg}"
+    },
+    "ease-out": {
+      "value": "{ease.out}"
+    },
+    "duration-base": {
+      "value": "{duration.base}"
     },
     "z-overlay": {
       "value": "1000"

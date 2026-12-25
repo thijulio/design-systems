@@ -28,6 +28,10 @@ const meta: Meta<typeof Drawer> = {
       options: ['start', 'end'],
       description: 'Inline edge the panel is attached to.',
     },
+    closeOnOverlayClick: {
+      control: 'boolean',
+      description: 'Close on a press outside the panel (default true).',
+    },
     closeLabel: {
       description: 'Accessible name of the close control (no default copy).',
     },
@@ -90,6 +94,23 @@ export const Default: Story = {
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(page.queryByRole('dialog')).toBeNull());
     await expect(opener).toHaveFocus();
+  },
+};
+
+// The page behind it is dimmed, not dead: a press there closes the drawer.
+export const PressOutside: Story = {
+  render: () => <FiltersDrawer />,
+  play: async ({ canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(
+      within(canvasElement).getByRole('button', { name: 'All filters' }),
+    );
+    const drawer = await page.findByRole('dialog', { name: 'All filters' });
+    await userEvent.click(drawer);
+    // It fades in, so wait for it rather than read its first frame.
+    await waitFor(() => expect(drawer).toBeVisible());
+    await userEvent.click(drawer.parentElement as HTMLElement);
+    await waitFor(() => expect(page.queryByRole('dialog')).toBeNull());
   },
 };
 

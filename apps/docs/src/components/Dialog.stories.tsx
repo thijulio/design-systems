@@ -32,6 +32,10 @@ const meta: Meta<typeof Dialog> = {
     closeLabel: {
       description: 'Accessible name of the close control (no default copy).',
     },
+    closeOnOverlayClick: {
+      control: 'boolean',
+      description: 'Also close on a press outside the panel (default false).',
+    },
     initialFocusRef: {
       description:
         'Element to focus on open; defaults to the first tabbable control.',
