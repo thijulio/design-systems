@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import {
   Card,
   Carousel,
   Grid,
+  Heading,
   Link,
   Text,
   type CarouselProps,
@@ -28,6 +29,20 @@ const meta: Meta<typeof Carousel> = {
     previousLabel: { description: 'Accessible name. Required.' },
     nextLabel: { description: 'Accessible name. Required.' },
     gap: { control: 'select', options: [0, 2, 3, 4, 6] },
+    itemWidth: {
+      control: 'text',
+      description: 'Width of every slide of a scroll track.',
+    },
+    controls: {
+      control: 'inline-radio',
+      options: ['overlay', 'outside'],
+      description:
+        'Over the sides of the track, or in a row above it, gone while every slide fits.',
+    },
+    header: {
+      control: false,
+      description: 'Above the track; in the row of the outside controls.',
+    },
   },
 };
 export default meta;
@@ -99,5 +114,55 @@ export const Paged: Story = {
     await expect(canvas.getByText('Edie')).toBeVisible();
     await expect(canvas.queryByText('Ada')).toBeNull();
     await expect(canvas.getByTestId('items-next')).toBeDisabled();
+  },
+};
+
+const Outside = ({ names }: { names: string[] }) => (
+  <div style={{ maxInlineSize: '40rem' }}>
+    <Carousel
+      previousLabel="Previous items"
+      nextLabel="Next items"
+      controls="outside"
+      itemWidth="min(74%, 12rem)"
+      gap={4}
+      header={<Heading level={2}>Latest members</Heading>}
+    >
+      {names.map((name) => (
+        <Card key={name} padding="md">
+          <Link href={`#${name.toLowerCase()}`}>{name}</Link>
+        </Card>
+      ))}
+    </Carousel>
+  </div>
+);
+
+// The controls leave the slides clear and share the header's row; the last
+// slide in sight is cut, which says there is more.
+export const OutsideControls: Story = {
+  render: () => <Outside names={NAMES} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const next = canvas.getByRole('button', { name: 'Next items' });
+    const slide = canvas.getByRole('link', { name: 'Ada' })
+      .parentElement as HTMLElement;
+    await expect(next.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      slide.getBoundingClientRect().top,
+    );
+    await expect(slide.getBoundingClientRect().width).toBe(192);
+    await userEvent.click(next);
+    await waitFor(() =>
+      expect(
+        canvas.getByRole('button', { name: 'Previous items' }),
+      ).not.toHaveAttribute('aria-disabled'),
+    );
+  },
+};
+
+export const EverythingFits: Story = {
+  render: () => <Outside names={NAMES.slice(0, 2)} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() => expect(canvas.queryByRole('button')).toBeNull());
+    await expect(canvas.getByRole('heading')).toBeVisible();
   },
 };

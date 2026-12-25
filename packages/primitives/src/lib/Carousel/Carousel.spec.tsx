@@ -168,6 +168,68 @@ describe('Carousel', () => {
     });
   });
 
+  describe('controls outside the track', () => {
+    const renderOutside = () =>
+      render(
+        <Carousel
+          previousLabel="Previous"
+          nextLabel="Next"
+          controls="outside"
+          header={<h2>Latest</h2>}
+          data-testid="carousel"
+        >
+          <p>One</p>
+        </Carousel>,
+      );
+
+    it('puts them in one row with the header, before the track', () => {
+      stubLayout(900, 300);
+      renderOutside();
+      const [bar, track] = Array.from(screen.getByTestId('carousel').children);
+      expect(bar).toContainElement(screen.getByRole('heading'));
+      expect(bar).toContainElement(
+        screen.getByRole('button', { name: 'Previous' }),
+      );
+      expect(bar).toContainElement(
+        screen.getByRole('button', { name: 'Next' }),
+      );
+      expect(track).toContainElement(screen.getByText('One'));
+    });
+
+    it('drops them when every slide fits, and keeps the header', () => {
+      stubLayout(300, 300);
+      renderOutside();
+      expect(screen.queryByRole('button')).toBeNull();
+      expect(screen.getByRole('heading')).toBeInTheDocument();
+    });
+
+    it('keeps them in paged mode, where the caller owns the position', () => {
+      stubLayout(300, 300);
+      render(
+        <Carousel
+          previousLabel="Previous"
+          nextLabel="Next"
+          controls="outside"
+          onNext={jest.fn()}
+        >
+          <p>Page</p>
+        </Carousel>,
+      );
+      expect(screen.getAllByRole('button')).toHaveLength(2);
+    });
+  });
+
+  it('gives every slide of a scroll track the width it is told', () => {
+    render(
+      <Carousel previousLabel="Previous" nextLabel="Next" itemWidth="12rem">
+        <p>One</p>
+      </Carousel>,
+    );
+    const track = screen.getByText('One').parentElement;
+    expect(track).toHaveClass(styles.sized);
+    expect(track).toHaveStyle({ '--ds-carousel-item-width': '12rem' });
+  });
+
   it('forwards a ref, classes and DOM props', () => {
     const ref = createRef<HTMLDivElement>();
     render(

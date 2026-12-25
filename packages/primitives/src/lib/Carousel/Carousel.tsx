@@ -11,7 +11,7 @@ import { Icon } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
 import { prefersReducedMotion } from '../_util/reducedMotion';
 import { gapClass, type Space } from '../_util/space';
-import { cx } from '../_util/style';
+import { cx, type StyleWithVars } from '../_util/style';
 import styles from './Carousel.module.css';
 
 export interface CarouselProps extends Omit<
@@ -46,6 +46,20 @@ export interface CarouselProps extends Omit<
   nextTestId?: string;
   /** Gap between slides in scroll mode. Default 3. */
   gap?: Space;
+  /**
+   * Width of every slide of a scroll track, any CSS width. A share of the
+   * track such as `min(74%, 18rem)` leaves part of the next slide in sight.
+   * Unset, each slide keeps its own.
+   */
+  itemWidth?: string;
+  /**
+   * `overlay` (default): small controls over the sides of the track.
+   * `outside`: larger ones in a row above it, clear of the slides, gone while
+   * every slide fits.
+   */
+  controls?: 'overlay' | 'outside';
+  /** Above the track, e.g. a heading; in the row of the `outside` controls. */
+  header?: ReactNode;
   /** Extra class on the track. */
   trackClassName?: string;
 }
@@ -56,8 +70,8 @@ interface Edges {
 }
 
 /**
- * Carousel — a track with previous and next controls overlaid on its sides.
- * It scrolls by one view, or pages when the caller owns the position.
+ * Carousel — a track with previous and next controls, over its sides or in a
+ * row above it. It scrolls by one view, or pages when the caller owns the position.
  */
 export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
   function Carousel(
@@ -72,6 +86,9 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       previousTestId,
       nextTestId,
       gap = 3,
+      itemWidth,
+      controls = 'overlay',
+      header,
       trackClassName,
       className,
       ...props
@@ -130,14 +147,24 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
     const previousUnavailable = !handlePrevious || (!paged && edges.atStart);
     const nextUnavailable = !handleNext || (!paged && edges.atEnd);
 
-    return (
-      <div ref={ref} {...props} className={cx(styles.carousel, className)}>
+    const outside = controls === 'outside';
+    const size = outside ? 'lg' : 'sm';
+    const iconSize = outside ? 20 : 16;
+    const everythingFits = !paged && edges.atStart && edges.atEnd;
+    const hasHeader = header !== undefined && header !== null;
+    const trackStyle: StyleWithVars | undefined =
+      !paged && itemWidth
+        ? { '--ds-carousel-item-width': itemWidth }
+        : undefined;
+
+    const buttons = (
+      <>
         <IconButton
           label={previousLabel}
-          icon={<Icon name="chevron-left" size={16} />}
+          icon={<Icon name="chevron-left" size={iconSize} />}
           variant="secondary"
-          size="sm"
-          className={cx(styles.control, styles.previous)}
+          size={size}
+          className={outside ? undefined : cx(styles.control, styles.previous)}
           onClick={previousUnavailable ? undefined : handlePrevious}
           disabled={previousDisabled}
           aria-disabled={
@@ -147,15 +174,39 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         />
         <IconButton
           label={nextLabel}
-          icon={<Icon name="chevron-right" size={16} />}
+          icon={<Icon name="chevron-right" size={iconSize} />}
           variant="secondary"
-          size="sm"
-          className={cx(styles.control, styles.next)}
+          size={size}
+          className={outside ? undefined : cx(styles.control, styles.next)}
           onClick={nextUnavailable ? undefined : handleNext}
           disabled={nextDisabled}
           aria-disabled={!nextDisabled && nextUnavailable ? true : undefined}
           data-testid={nextTestId}
         />
+      </>
+    );
+
+    return (
+      <div
+        ref={ref}
+        {...props}
+        className={cx(styles.carousel, outside && styles.outside, className)}
+      >
+        {outside ? (
+          (hasHeader || !everythingFits) && (
+            <div className={styles.bar}>
+              {hasHeader && <div className={styles.header}>{header}</div>}
+              {!everythingFits && (
+                <div className={styles.controls}>{buttons}</div>
+              )}
+            </div>
+          )
+        ) : (
+          <>
+            {hasHeader && <div className={styles.header}>{header}</div>}
+            {buttons}
+          </>
+        )}
         <div
           ref={trackRef}
           // A scrolling track takes focus so the keyboard can scroll it.
@@ -164,8 +215,10 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
             styles.track,
             !paged && styles.scroll,
             !paged && gapClass(styles, gap),
+            trackStyle && styles.sized,
             trackClassName,
           )}
+          style={trackStyle}
         >
           {children}
         </div>
