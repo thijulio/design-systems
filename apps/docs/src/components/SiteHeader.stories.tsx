@@ -10,11 +10,18 @@ import {
   Text,
   type SiteHeaderProps,
 } from '@thijulio/primitives';
+import { contrastRatio } from '../_test/contrast';
 
 const PAGES = ['Overview', 'Pricing', 'Guides'];
 
 const links = PAGES.map((page, index) => (
-  <NavItem key={page} href={`#${page.toLowerCase()}`} current={index === 0}>
+  <NavItem
+    key={page}
+    href={`#${page.toLowerCase()}`}
+    current={index === 0}
+    // Followed for real, it would leave the page the tests share.
+    onClick={(event) => event.preventDefault()}
+  >
     {page}
   </NavItem>
 ));
@@ -117,9 +124,25 @@ export const Default: Story = {
     await expect(canvas.queryByRole('navigation')).toBeNull();
     await userEvent.click(canvas.getByRole('button', { name: 'Menu' }));
     const menu = await page.findByRole('dialog', { name: 'Menu' });
+    // The current page stands out from the panel it is listed on.
+    const current = within(menu).getByRole('link', { name: 'Overview' });
+    const { color, backgroundColor } = getComputedStyle(current);
+    await expect(backgroundColor).not.toBe(
+      getComputedStyle(menu).backgroundColor,
+    );
+    await expect(contrastRatio(color, backgroundColor)).toBeGreaterThanOrEqual(
+      4.5,
+    );
     await userEvent.click(within(menu).getByRole('link', { name: 'Guides' }));
     await waitFor(() => expect(page.queryByRole('dialog')).toBeNull());
   },
+};
+
+// The menu as a phone shows it, whatever the width of the canvas.
+export const Phone: Story = {
+  render: (args) => <Header {...args} />,
+  globals: { viewport: { value: 'mobile1' } },
+  play: Default.play,
 };
 
 export const Sticky: Story = {

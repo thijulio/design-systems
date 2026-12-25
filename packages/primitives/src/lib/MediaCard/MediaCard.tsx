@@ -34,7 +34,9 @@ export interface MediaCardProps extends Omit<
   footer?: ReactNode;
   /**
    * A CSS colour to tint the card with, e.g. one taken from the image. At most
-   * a fifth of it is mixed in, so text keeps its contrast. Neutral without it.
+   * 12% of it is mixed in, so the title and description keep their contrast
+   * under any colour; check a brand-coloured link in `footer` against a dark
+   * one. Neutral without it.
    */
   tint?: string;
   /** Lift on hover, for a card with a link in its title. */
