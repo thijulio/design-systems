@@ -60,6 +60,9 @@
     "border-subtle": {
       "value": "{border}"
     },
+    "media-card-glow": {
+      "value": "inset 0 0 0 1px {border}"
+    },
     "focus": {
       "value": "{focus}"
     },

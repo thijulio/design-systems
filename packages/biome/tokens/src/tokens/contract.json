@@ -99,6 +99,7 @@
     "shadow-sm": { "value": "none" },
     "shadow-md": { "value": "none" },
     "shadow-lg": { "value": "none" },
+    "media-card-glow": { "value": "inset 0 0 0 1px {border}" },
     "ease-out": { "value": "{ease.out}" },
     "duration-base": { "value": "{dur.fast}" },
     "z-overlay": { "value": "1000" },

@@ -164,6 +164,14 @@ export type { ToastProps, ToastTone } from './lib/Toast/Toast';
 export { ToastViewport } from './lib/ToastViewport/ToastViewport';
 export type { ToastViewportProps } from './lib/ToastViewport/ToastViewport';
 
+export { MediaCard, MediaCardSkeleton } from './lib/MediaCard/MediaCard';
+export type {
+  MediaCardProps,
+  MediaCardRatio,
+  MediaCardHeadingLevel,
+  MediaCardSkeletonProps,
+} from './lib/MediaCard/MediaCard';
+
 // Actions
 export { IconButton } from './lib/IconButton/IconButton';
 export type {
