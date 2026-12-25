@@ -8,7 +8,7 @@
   );
   --ds-media-card-deep: color-mix(
     in srgb,
-    var(--ds-media-card-tint, var(--ds-text-disabled)) 20%,
+    var(--ds-media-card-tint, var(--ds-text-disabled)) 12%,
     var(--ds-surface-raised)
   );
   --ds-media-card-corner: var(--ds-media-card-radius, var(--ds-radius-2xl));

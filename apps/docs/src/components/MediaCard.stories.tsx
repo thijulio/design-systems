@@ -10,6 +10,7 @@ import {
   MediaCardSkeleton,
   Text,
 } from '@thijulio/primitives';
+import { paintedContrast } from '../_test/contrast';
 
 interface Place {
   name: string;
@@ -193,6 +194,35 @@ export const Default: Story = {
     await expect(similar).toHaveFocus();
     await userEvent.tab();
     await expect(save).toHaveFocus();
+  },
+};
+
+// The extremes a tint can take. The description, the softest text, stays
+// readable where the paper is deepest.
+export const ExtremeTints: Story = {
+  render: () => (
+    <Grid gap={5} columns={{ base: 2, lg: 4 }}>
+      {['#000000', '#ffffff', '#0000ff', '#ffff00'].map((tint) => (
+        <MediaCard
+          key={tint}
+          tint={tint}
+          media={<Landscape place={PLACES[0]} />}
+          title="Harbour loft"
+          description="Two rooms, Porto"
+        />
+      ))}
+    </Grid>
+  ),
+  play: async ({ canvasElement }) => {
+    for (const card of within(canvasElement).getAllByRole('article')) {
+      const paper = getComputedStyle(
+        within(card).getByRole('img').parentElement as HTMLElement,
+      ).backgroundColor;
+      const text = getComputedStyle(
+        within(card).getByText('Two rooms, Porto'),
+      ).color;
+      await expect(paintedContrast(text, paper)).toBeGreaterThanOrEqual(4.5);
+    }
   },
 };
 

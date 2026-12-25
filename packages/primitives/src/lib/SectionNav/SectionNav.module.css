@@ -160,6 +160,13 @@
   }
 }
 
+/* Forced colours drop the tint, and with it the mark of the current item. */
+@media (forced-colors: active) {
+  .indicator {
+    border-block-end: 3px solid Highlight;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .root,
   .indicator,

@@ -1,0 +1,7 @@
+/* The panel is raised, like NavList's own current item: sink the item instead,
+   or the current page does not show. Beats NavList's zero-specificity default. */
+.menu nav {
+  --ds-nav-bg-current: var(--ds-surface-sunken);
+  /* An accent is not sure to read on it (Faune's coral does not). */
+  --ds-nav-fg-current: var(--ds-text);
+}

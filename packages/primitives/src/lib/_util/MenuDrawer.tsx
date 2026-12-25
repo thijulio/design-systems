@@ -1,5 +1,6 @@
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { Drawer } from '../Drawer/Drawer';
+import styles from './MenuDrawer.module.css';
 
 export interface MenuDrawerProps {
   open: boolean;
@@ -56,6 +57,7 @@ export function MenuDrawer({
       title={label}
       closeLabel={closeLabel}
       footer={footer}
+      className={styles.menu}
       onClick={(event) => {
         if (followsLink(event)) onOpenChange(false);
       }}

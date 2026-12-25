@@ -47,9 +47,9 @@ jobs:
         run: |
           changed="$(git diff --name-only "$NX_BASE" "$NX_HEAD")"
           if grep -qx 'package-lock.json' <<< "$changed"; then
-            npx nx run-many -t lint test build typecheck verify-tree-shaking
+            npx nx run-many -t lint test build typecheck verify-tree-shaking verify-svg
           else
-            npx nx affected -t lint test build typecheck verify-tree-shaking
+            npx nx affected -t lint test build typecheck verify-tree-shaking verify-svg
           fi
 
   storybook:

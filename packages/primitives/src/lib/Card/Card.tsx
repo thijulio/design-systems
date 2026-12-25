@@ -39,7 +39,8 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   surface?: CardSurface;
   /**
    * Tinted panel. neutral (default) keeps the surface as is; highlight and
-   * support are category colors with no status meaning.
+   * support are category colors with no status meaning. Only Faune colors
+   * them; elsewhere both are the sunken surface.
    */
   tone?: CardTone;
   /** Root element; the visual is the same. */
