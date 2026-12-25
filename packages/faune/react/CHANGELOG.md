@@ -1,3 +1,18 @@
+## 0.1.3 (2026-12-25)
+
+### 🚀 Features
+
+- **primitives:** add BackToTop ([38726c2](https://github.com/thijulio/design-systems/commit/38726c2))
+
+### 🧱 Updated Dependencies
+
+- Updated primitives to 0.1.3
+
+### ❤️ Thank You
+
+- Claude
+- Claude Opus 5.6
+
 ## 0.1.2 (2026-12-25)
 
 ### 🚀 Features

@@ -1,3 +1,23 @@
+## 0.1.3 (2026-12-25)
+
+### 🚀 Features
+
+- **primitives:** add BackToTop ([38726c2](https://github.com/thijulio/design-systems/commit/38726c2))
+- **exodus:** add dark mode in every accent ([0d730c0](https://github.com/thijulio/design-systems/commit/0d730c0))
+
+### 🩹 Fixes
+
+- **exodus:** keep surfaces white with an older stylesheet ([45d8a03](https://github.com/thijulio/design-systems/commit/45d8a03))
+
+### 🧱 Updated Dependencies
+
+- Updated primitives to 0.1.3
+
+### ❤️ Thank You
+
+- Claude
+- Claude Opus 5.6
+
 ## 0.1.2 (2026-12-25)
 
 ### 🚀 Features

@@ -1,3 +1,18 @@
+## 0.1.2 (2026-12-25)
+
+### 🚀 Features
+
+- **exodus:** add dark mode in every accent ([0d730c0](https://github.com/thijulio/design-systems/commit/0d730c0))
+
+### 🧱 Updated Dependencies
+
+- Updated exodus-tokens to 0.1.2
+
+### ❤️ Thank You
+
+- Claude
+- Claude Opus 5.6
+
 ## 0.1.1 (2026-12-25)
 
 ### 🧱 Updated Dependencies
