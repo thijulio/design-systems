@@ -238,6 +238,29 @@ describe('Carousel', () => {
     });
   });
 
+  // Its scroll position and focus live in that node.
+  it('keeps the same track when a header arrives or the controls move', () => {
+    const props = { previousLabel: 'Previous', nextLabel: 'Next' };
+    const { rerender } = render(
+      <Carousel {...props}>
+        <p>One</p>
+      </Carousel>,
+    );
+    const track = screen.getByText('One').parentElement;
+    rerender(
+      <Carousel {...props} header={<h2>Latest</h2>}>
+        <p>One</p>
+      </Carousel>,
+    );
+    expect(screen.getByText('One').parentElement).toBe(track);
+    rerender(
+      <Carousel {...props} header={<h2>Latest</h2>} controls="outside">
+        <p>One</p>
+      </Carousel>,
+    );
+    expect(screen.getByText('One').parentElement).toBe(track);
+  });
+
   it('gives every slide of a scroll track the width it is told', () => {
     render(
       <Carousel previousLabel="Previous" nextLabel="Next" itemWidth="12rem">

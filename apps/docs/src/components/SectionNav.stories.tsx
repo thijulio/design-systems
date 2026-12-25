@@ -138,6 +138,13 @@ export const Default: Story = {
       expect(Math.abs(drawn.left - box.left)).toBeLessThan(1);
       expect(Math.abs(drawn.width - box.width)).toBeLessThan(1);
     });
+    // It is only drawn: the pointer still reaches the link.
+    const box = link.getBoundingClientRect();
+    const hit = canvasElement.ownerDocument.elementFromPoint(
+      box.left + box.width / 2,
+      box.top + box.height / 2,
+    );
+    await expect(link.contains(hit)).toBe(true);
   },
 };
 

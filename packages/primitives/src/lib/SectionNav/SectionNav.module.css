@@ -84,6 +84,8 @@
   border-radius: var(--ds-radius-full);
   background: var(--ds-section-nav-tint);
   transform: translateX(var(--ds-section-nav-x, 0));
+  /* Painted over the links, which still take the press. */
+  pointer-events: none;
   transition:
     transform var(--ds-duration-base) var(--ds-ease-out),
     width var(--ds-duration-base) var(--ds-ease-out);

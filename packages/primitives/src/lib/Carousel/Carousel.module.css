@@ -1,11 +1,17 @@
 /* The controls float over the track's padded sides, half outside the root. */
-.carousel,
-.stage {
+.carousel {
   position: relative;
 }
-/* Under a header. */
-.stage {
-  margin-block-start: var(--ds-space-2);
+
+/* A header above the overlay controls. An absolute child of a grid is placed
+   in its grid area, so the controls centre on the track's row alone. */
+.headed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--ds-space-2);
+}
+.headed > :is(.control, .track) {
+  grid-area: 2 / 1;
 }
 
 .control {

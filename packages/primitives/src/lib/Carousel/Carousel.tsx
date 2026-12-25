@@ -201,61 +201,45 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       </>
     );
 
-    const trackElement = (
-      <div
-        ref={trackRef}
-        // A scrolling track takes focus so the keyboard can scroll it.
-        tabIndex={paged ? undefined : 0}
-        className={cx(
-          styles.track,
-          !paged && styles.scroll,
-          !paged && gapClass(styles, gap),
-          trackStyle && styles.sized,
-          trackClassName,
-        )}
-        style={trackStyle}
-      >
-        {children}
-      </div>
-    );
-
-    if (outside) {
-      return (
-        <div
-          ref={ref}
-          {...props}
-          className={cx(styles.carousel, styles.outside, className)}
-        >
-          {(hasHeader || !everythingFits) && (
-            <div className={styles.bar}>
-              {hasHeader && <div className={styles.header}>{header}</div>}
-              {!everythingFits && (
-                <div className={styles.controls}>{buttons}</div>
-              )}
-            </div>
-          )}
-          {trackElement}
-        </div>
-      );
-    }
-
+    // Three fixed slots, so the track stays the same node (its scroll position,
+    // focus and observers with it) when a header arrives or the controls move.
     return (
-      <div ref={ref} {...props} className={cx(styles.carousel, className)}>
-        {hasHeader ? (
-          <>
-            {header}
-            {/* The controls centre on the track, not on the header too. */}
-            <div className={styles.stage}>
-              {buttons}
-              {trackElement}
-            </div>
-          </>
-        ) : (
-          <>
-            {buttons}
-            {trackElement}
-          </>
+      <div
+        ref={ref}
+        {...props}
+        className={cx(
+          styles.carousel,
+          outside && styles.outside,
+          !outside && hasHeader && styles.headed,
+          className,
         )}
+      >
+        {outside
+          ? (hasHeader || !everythingFits) && (
+              <div className={styles.bar}>
+                {hasHeader && <div className={styles.header}>{header}</div>}
+                {!everythingFits && (
+                  <div className={styles.controls}>{buttons}</div>
+                )}
+              </div>
+            )
+          : hasHeader && <div className={styles.header}>{header}</div>}
+        {!outside && buttons}
+        <div
+          ref={trackRef}
+          // A scrolling track takes focus so the keyboard can scroll it.
+          tabIndex={paged ? undefined : 0}
+          className={cx(
+            styles.track,
+            !paged && styles.scroll,
+            !paged && gapClass(styles, gap),
+            trackStyle && styles.sized,
+            trackClassName,
+          )}
+          style={trackStyle}
+        >
+          {children}
+        </div>
       </div>
     );
   },
