@@ -313,6 +313,49 @@ for (const theme of [undefined, ...manifest.themes]) {
   }
 }
 
+// --- Status colors: text passes AA on its tint and on both surfaces ---
+for (const theme of [undefined, ...manifest.themes]) {
+  const mode = theme?.name ?? 'light';
+  for (const status of ['success', 'warning', 'danger', 'info']) {
+    const fg = rgba(valueIn(`--ds-${status}-fg`, theme));
+    assert.equal(fg[3], 1, `${mode} --ds-${status}-fg is not opaque`);
+    for (const bg of [
+      `--ds-${status}-soft`,
+      '--ds-surface',
+      '--ds-surface-raised',
+    ]) {
+      const ratio = contrast(fg, rgba(valueIn(bg, theme)));
+      assert.ok(
+        ratio >= 4.5,
+        `${mode} --ds-${status}-fg is ${ratio.toFixed(2)}:1 on ${bg} (AA needs 4.5)`,
+      );
+    }
+  }
+}
+
+// Secondary text steps stay distinct and readable on the page and on cards.
+for (const theme of [undefined, ...manifest.themes]) {
+  const mode = theme?.name ?? 'light';
+  const steps = ['secondary', 'soft', 'muted'].map((s) => `--ds-text-${s}`);
+  assert.equal(
+    new Set(steps.map((name) => valueIn(name, theme))).size,
+    3,
+    `${mode} secondary text steps share a color`,
+  );
+  for (const name of steps.slice(1)) {
+    for (const bg of ['--ds-surface', '--ds-surface-raised']) {
+      const ratio = contrast(
+        rgba(valueIn(name, theme)),
+        rgba(valueIn(bg, theme)),
+      );
+      assert.ok(
+        ratio >= 4.5,
+        `${mode} ${name} is ${ratio.toFixed(2)}:1 on ${bg} (AA needs 4.5)`,
+      );
+    }
+  }
+}
+
 // --- Illustration palette (garden leaves, petals, cat coats) ---
 // [name, light, dark | undefined when unchanged]; a value that is a palette
 // color references it, so the illustration follows the palette.

@@ -26,10 +26,12 @@ h1 {
   letter-spacing: var(--tracking-display);
 }
 h2 {
+  line-height: var(--leading-heading);
   font-size: var(--text-h2);
   letter-spacing: var(--tracking-tight);
 }
 h3 {
+  line-height: var(--leading-snug);
   font-size: var(--text-h3);
 }
 

@@ -75,6 +75,18 @@
     "on-highlight": {
       "value": "{ink}"
     },
+    "highlight-soft": {
+      "value": "{yellow-tint}"
+    },
+    "highlight-border": {
+      "value": "{yellow}"
+    },
+    "support-soft": {
+      "value": "{sage-tint}"
+    },
+    "support-border": {
+      "value": "{sage}"
+    },
     "on-warning": {
       "value": "{warning-on}"
     },
@@ -174,6 +186,9 @@
     "leading-snug": {
       "value": "{leading.snug}"
     },
+    "leading-heading": {
+      "value": "{leading.heading}"
+    },
     "leading-normal": {
       "value": "{leading.normal}"
     },
@@ -257,6 +272,9 @@
     },
     "radius-card": {
       "value": "{radius.xl}"
+    },
+    "radius-card-sm": {
+      "value": "{radius.lg}"
     },
     "radius-sm": {
       "value": "{radius.sm}"

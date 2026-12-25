@@ -16,10 +16,10 @@
       "value": "{text.body}"
     },
     "text-soft": {
-      "value": "{text.body}"
+      "value": "#BFC4B6"
     },
     "text-muted": {
-      "value": "{text.body}"
+      "value": "#A3A99B"
     },
     "text-placeholder": {
       "value": "{text.muted}"
@@ -63,11 +63,41 @@
     "focus": {
       "value": "{focus}"
     },
+    "success": {
+      "value": "{bm.sage}"
+    },
+    "success-soft": {
+      "value": "#25341F"
+    },
+    "success-fg": {
+      "value": "{bm.sage}"
+    },
+    "success-border": {
+      "value": "rgba(143, 176, 137, 0.35)"
+    },
+    "warning-soft": {
+      "value": "#392E14"
+    },
+    "warning-fg": {
+      "value": "{bm.ipe}"
+    },
     "danger-soft": {
-      "value": "{surface.raised}"
+      "value": "#3A2419"
     },
     "danger-fg": {
       "value": "{bm.terracotta-light}"
+    },
+    "info": {
+      "value": "#8FBCBD"
+    },
+    "info-soft": {
+      "value": "#1C3336"
+    },
+    "info-fg": {
+      "value": "#8FBCBD"
+    },
+    "info-border": {
+      "value": "rgba(143, 188, 189, 0.35)"
     }
   }
 }

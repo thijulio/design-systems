@@ -13,7 +13,7 @@
     "body-sm": { "value": "0.8438rem" },
     "body": { "value": "0.9375rem" },
     "lead": { "value": "1.125rem" },
-    "h3": { "value": "1rem" },
+    "h3": { "value": "1.125rem" },
     "h2": { "value": "1.3125rem" },
     "h1": { "value": "1.6875rem" },
     "display": { "value": "2.375rem" }

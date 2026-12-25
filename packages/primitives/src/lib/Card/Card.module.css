@@ -16,6 +16,10 @@
 .padSm {
   padding: var(--ds-space-4);
 }
+/* Small cards may take a tighter corner than the brand's large ones. */
+.compact {
+  border-radius: var(--ds-radius-card-sm, var(--ds-radius-card));
+}
 .padMd {
   padding: var(--ds-space-5) var(--ds-space-6);
 }
@@ -135,6 +139,15 @@
 .toneDanger {
   background: var(--ds-danger-soft);
   border-color: var(--ds-danger-border, var(--ds-danger-soft));
+}
+/* Category tints: brand colors with no status meaning. */
+.toneHighlight {
+  background: var(--ds-highlight-soft, var(--ds-surface-sunken));
+  border-color: var(--ds-highlight-border, var(--ds-border));
+}
+.toneSupport {
+  background: var(--ds-support-soft, var(--ds-surface-sunken));
+  border-color: var(--ds-support-border, var(--ds-border));
 }
 .toneInverse {
   background: var(--ds-surface-inverse);

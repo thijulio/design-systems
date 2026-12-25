@@ -53,8 +53,14 @@
   "yellow-soft": {
     "value": "#efe2c3"
   },
+  "yellow-tint": {
+    "value": "#f8ebc0"
+  },
   "sage": {
     "value": "#b6c8b2"
+  },
+  "sage-tint": {
+    "value": "#dfe8dc"
   },
   "sage-deep": {
     "value": "#8fb089"
@@ -81,16 +87,16 @@
     "value": "#b9d7c6"
   },
   "warning": {
-    "value": "#b9821f"
+    "value": "#a9841f"
   },
   "warning-soft": {
-    "value": "#fbf0d9"
+    "value": "#fbf1d3"
   },
   "warning-fg": {
-    "value": "#8a5e12"
+    "value": "#6f5310"
   },
   "warning-border": {
-    "value": "#ecd3a0"
+    "value": "#ecd287"
   },
   "warning-on": {
     "value": "#102625"

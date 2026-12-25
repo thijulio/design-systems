@@ -6,6 +6,8 @@
   margin: 0;
   padding: 0;
   border: 0;
+  /* Inherited: native checkboxes and radios in the group take the brand color. */
+  accent-color: var(--ds-accent);
 }
 
 .legend {

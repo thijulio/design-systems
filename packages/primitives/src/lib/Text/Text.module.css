@@ -31,7 +31,7 @@
 .h2 {
   font-family: var(--ds-font-display);
   font-size: var(--ds-size-h2);
-  line-height: var(--ds-leading-tight);
+  line-height: var(--ds-leading-heading, var(--ds-leading-tight));
 }
 .h1 {
   font-family: var(--ds-font-display);

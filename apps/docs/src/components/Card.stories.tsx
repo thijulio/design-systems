@@ -21,3 +21,12 @@ export const Padded: Story = {
 export const Interactive: Story = {
   args: { interactive: true, children: 'Open details' },
 };
+export const Compact: Story = {
+  args: { pad: false, padding: 'sm', children: '3 visits this week' },
+};
+export const Highlight: Story = {
+  args: { tone: 'highlight', children: 'Workshops: watercolour and drawing.' },
+};
+export const Support: Story = {
+  args: { tone: 'support', children: 'Gardens: open from 8 to 6.' },
+};
