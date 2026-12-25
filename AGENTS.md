@@ -72,6 +72,7 @@ packages/
   core/            @thijulio/core — Style Dictionary token build harness (scope:core)
   fonts/           @thijulio/fonts — webfont self-hosting build + verify (scope:core)
   primitives/      @thijulio/primitives — Button, Card, Tag, Badge, Avatar, Input (+Textarea, Select), Eyebrow (scope:shared)
+  pet-icons/       @thijulio/pet-icons — cat/dog breed icons + pet glyphs (scope:shared; private, unreleased)
   primitives-web-components/  @thijulio/primitives-web-components — Stencil tj-button, tj-input (scope:shared; private, ADR-0001 spike)
   biome/
     tokens/        @thijulio/biome-tokens — SD JSON → tokens.css (+ .js/.d.ts)
@@ -96,6 +97,10 @@ apps/
 in PMP, not the reusable catalog. Same rule for Faune: pet-domain pieces (Pet
 Passport, Rocket mascot, cat portraits) live in the Maison Féline site repo, not
 in `@thijulio/primitives` or `@thijulio/faune-*`.
+The one exception is `@thijulio/pet-icons`:
+icons only, in their own package, so the generic packages stay pet-free. Its
+stories live in `apps/docs/src/pet-icons/`, outside the `src/components/**` glob
+the per-brand design-sync builds load.
 
 New generic components belong in `@thijulio/primitives`, styled against the
 `--ds-*` contract; brand React packages keep their public APIs while overlapping

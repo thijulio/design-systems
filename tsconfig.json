@@ -35,6 +35,9 @@
     },
     {
       "path": "./packages/biome/vue"
+    },
+    {
+      "path": "./packages/pet-icons"
     }
   ]
 }
