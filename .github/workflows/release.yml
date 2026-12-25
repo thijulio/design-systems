@@ -170,6 +170,7 @@ jobs:
       # something else. Its own first release tags it, which includes it here. A
       # dry run creates no tag, so there it counts when `projects` names it.
       - name: nx release publish
+        id: publish
         run: |
           projects=()
           for project in $(jq -r '.release.projects[]' nx.json); do
@@ -185,6 +186,7 @@ jobs:
             exit 1
           fi
           list=$(IFS=,; echo "${projects[*]}")
+          echo "projects=$list" >> "$GITHUB_OUTPUT"
           npx nx release publish "--projects=$list" ${{ inputs.first_release && '--first-release' || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
         env:
           DRY_RUN: ${{ inputs.dry_run }}
@@ -193,3 +195,23 @@ jobs:
           # packages:write for this repo's GitHub Packages registry.
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # What the registry holds for each package's current version: `integrity`
+      # and `tarball` are the two values a consumer's lockfile records, and
+      # reading them otherwise needs a read:packages token. After a dry run
+      # these are the versions already published.
+      - name: Print registry metadata
+        env:
+          PROJECTS: ${{ steps.publish.outputs.projects }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for project in ${PROJECTS//,/ }; do
+            spec=$(git ls-files 'packages/**/package.json' |
+              xargs jq -r --arg name "@thijulio/$project" 'select(.name == $name) | "\(.name)@\(.version)"')
+            if [[ -z "$spec" ]]; then
+              echo "::error::No package.json is named @thijulio/${project}."
+              exit 1
+            fi
+            echo "$spec"
+            npm view "$spec" dist --json
+          done
