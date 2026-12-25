@@ -1,3 +1,18 @@
+## 0.0.9 (2026-12-25)
+
+### 🚀 Features
+
+- refine status colours, heading leading and card tones across brands ([ab22c6c](https://github.com/thijulio/design-systems/commit/ab22c6c))
+
+### 🧱 Updated Dependencies
+
+- Updated faune-tokens to 0.0.8
+
+### ❤️ Thank You
+
+- Claude
+- Claude Opus 5.6
+
 ## 0.0.8 (2026-10-17)
 
 ### 🚀 Features

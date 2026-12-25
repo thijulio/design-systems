@@ -1,3 +1,20 @@
+## 0.1.2 (2026-12-25)
+
+### 🚀 Features
+
+- **primitives:** add mediacard and its skeleton ([c6fce6b](https://github.com/thijulio/design-systems/commit/c6fce6b))
+- **primitives:** add sectionnav ([6f73949](https://github.com/thijulio/design-systems/commit/6f73949))
+- **primitives:** add drawer and siteheader ([4ce3fae](https://github.com/thijulio/design-systems/commit/4ce3fae))
+
+### 🧱 Updated Dependencies
+
+- Updated primitives to 0.1.2
+
+### ❤️ Thank You
+
+- Claude
+- Claude Opus 5.6
+
 ## 0.1.1 (2026-10-19)
 
 ### 🩹 Fixes

@@ -1,3 +1,9 @@
+## 0.1.1 (2026-12-25)
+
+### 🧱 Updated Dependencies
+
+- Updated exodus-tokens to 0.1.1
+
 ## 0.1.0 (2026-10-17)
 
 ### 🩹 Fixes

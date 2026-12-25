@@ -1,3 +1,25 @@
+## 0.1.2 (2026-12-25)
+
+### 🚀 Features
+
+- **primitives:** add item width, outside controls and header to carousel ([356b6a2](https://github.com/thijulio/design-systems/commit/356b6a2))
+- **primitives:** add mediacard and its skeleton ([c6fce6b](https://github.com/thijulio/design-systems/commit/c6fce6b))
+- **primitives:** add sectionnav ([6f73949](https://github.com/thijulio/design-systems/commit/6f73949))
+- **primitives:** add statement and hero text sizes and motion tokens ([8828fa6](https://github.com/thijulio/design-systems/commit/8828fa6))
+- **primitives:** add drawer and siteheader ([4ce3fae](https://github.com/thijulio/design-systems/commit/4ce3fae))
+- refine status colours, heading leading and card tones across brands ([ab22c6c](https://github.com/thijulio/design-systems/commit/ab22c6c))
+
+### 🩹 Fixes
+
+- **primitives:** make the current menu item, tinted text and forced colours readable ([a943f7d](https://github.com/thijulio/design-systems/commit/a943f7d))
+- **primitives:** keep the carousel track mounted and let presses reach nav links ([94e9f45](https://github.com/thijulio/design-systems/commit/94e9f45))
+- **primitives:** keep carousel controls in step with its slides and header ([a66ab4b](https://github.com/thijulio/design-systems/commit/a66ab4b))
+
+### ❤️ Thank You
+
+- Claude
+- Claude Opus 5.6
+
 ## 0.1.1 (2026-10-19)
 
 ### 🩹 Fixes
