@@ -19,7 +19,11 @@ export async function withLegacyTokens(
   const sharedLast = document.createElement('style');
   sharedLast.textContent = primitiveStyles;
   try {
-    stylesheet.textContent = original.replace(/--ds-[a-z0-9-]+\s*:[^;]+;/g, '');
+    // `--paper` is as recent as dark mode: an older Exodus stylesheet lacks it too.
+    stylesheet.textContent = original.replace(
+      /--(?:ds-[a-z0-9-]+|paper)\s*:[^;]+;/g,
+      '',
+    );
     // The skin must also work when shared property declarations load last.
     document.head.append(sharedLast);
     await check();

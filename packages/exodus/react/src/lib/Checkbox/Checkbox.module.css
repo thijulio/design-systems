@@ -55,7 +55,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--ds-surface-raised, var(--paper));
+  background: var(--ds-surface-raised, var(--paper, var(--accent-on)));
   border: 1.5px solid var(--ds-border, var(--n-300));
   color: var(--ds-on-accent, var(--accent-on));
   transition:

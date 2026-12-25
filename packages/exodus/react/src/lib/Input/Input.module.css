@@ -3,7 +3,7 @@
   --ds-font-body: var(--font-sans);
   --ds-size-body: var(--text-body);
   --ds-text: var(--n-900);
-  --ds-surface-raised: var(--paper);
+  --ds-surface-raised: var(--paper, var(--accent-on));
   --ds-border: var(--n-300);
   --ds-radius-field: var(--radius-md);
   --ds-danger: var(--danger);
