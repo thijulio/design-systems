@@ -362,8 +362,10 @@ every package it touched — so the **Release** workflow
 is a comma-separated list of nx projects; empty means every release project.
 Both inputs are shape-checked before anything runs. Nx also bumps and tags the
 listed projects' dependents (a `primitives` release bumps `biome-react` by a
-patch), so publish is not filtered: it ships every release project whose
-version is not in the registry yet. Check the dry run for them. `dry_run` defaults to `true`:
+patch), so publish is not filtered by `projects`: it ships every release project
+whose version is not in the registry yet. Check the dry run for them. It skips only
+projects with no `<project>@*` tag, which were never released (`biome-vue`, #24),
+until their own first release tags them. `dry_run` defaults to `true`:
 always preview first (dry runs may target any branch with `--ref`; real
 releases are refused unless dispatched from `main`). It runs the full
 format/lint/test/build/typecheck/verify-contract gate, then

@@ -175,8 +175,26 @@ jobs:
       # Deliberately not filtered by `projects`: versioning also bumps and tags
       # the dependents of the listed projects (biome-react follows primitives),
       # and a filter here would tag versions the registry never gets.
+      # The one exclusion is a project that has no release tag at all: it was
+      # never versioned, so its placeholder version (biome-vue's 0.0.0, #24)
+      # isn't in the registry and would go out as a side effect of releasing
+      # something else. Its own first release tags it, which includes it here.
       - name: nx release publish
-        run: npx nx release publish ${{ inputs.first_release && '--first-release' || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          projects=()
+          for project in $(jq -r '.release.projects[]' nx.json); do
+            if [[ -n "$(git tag --list "${project}@*")" ]]; then
+              projects+=("$project")
+            else
+              echo "::notice::Not publishing ${project}: it has never been released (no ${project}@* tag)."
+            fi
+          done
+          if [[ ${#projects[@]} -eq 0 ]]; then
+            echo "::error::No release project has a release tag. Nothing to publish."
+            exit 1
+          fi
+          list=$(IFS=,; echo "${projects[*]}")
+          npx nx release publish "--projects=$list" ${{ inputs.first_release && '--first-release' || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
         env:
           # Repo .npmrc reads _authToken=${NODE_AUTH_TOKEN}; GITHUB_TOKEN carries
           # packages:write for this repo's GitHub Packages registry.
