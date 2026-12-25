@@ -5,11 +5,12 @@ name: Release
 # built dist. Publishing comes last so the registry never holds a version
 # whose commit/tags didn't reach main. A run with no releasable commits is a
 # no-op (no new versions; publish skips versions already in the registry). The
-# release commit is pushed over SSH with the RELEASE_DEPLOY_KEY deploy key: the
-# `main` ruleset requires CI, and on a personal repo GitHub Actions can't be a
-# bypass actor, but deploy keys can (#29). Unlike GITHUB_TOKEN, a deploy-key
-# push triggers workflows: CI and the Storybook Pages deploy run on the release
-# commit. It can't loop, because this workflow only runs on dispatch.
+# release commit is pushed with GITHUB_TOKEN, or over SSH with the
+# RELEASE_DEPLOY_KEY deploy key when that secret exists. The key becomes
+# mandatory once the `main` ruleset requires CI (#29): on a personal repo GitHub
+# Actions can't be a bypass actor, but deploy keys can. Unlike GITHUB_TOKEN, a
+# deploy-key push triggers workflows: CI and the Storybook Pages deploy run on
+# the release commit. It can't loop, because this workflow only runs on dispatch.
 #
 # Dispatch only, never on merge: a merge used to release whatever the merge
 # method's commit message implied (a squash titled `feat:` bumped every
@@ -76,21 +77,9 @@ jobs:
           echo "::error::Real releases must be dispatched from main (got ${DISPATCH_REF}). Use dry_run=true to preview a branch."
           exit 1
 
-      # Without the deploy key the push below would go out with GITHUB_TOKEN
-      # and the ruleset would reject it, after the ~30 min gate. Fail first.
-      - name: Guard — real releases need the deploy key
-        if: ${{ !inputs.dry_run }}
-        env:
-          RELEASE_DEPLOY_KEY: ${{ secrets.RELEASE_DEPLOY_KEY }}
-        run: |
-          if [[ -z "$RELEASE_DEPLOY_KEY" ]]; then
-            echo "::error::Secret RELEASE_DEPLOY_KEY is not set. The release push to main needs it to bypass the ruleset's required checks (see #29)."
-            exit 1
-          fi
-
       # With ssh-key, origin is the SSH remote and the push below authenticates
-      # as the deploy key. When the secret is empty (dry runs before it exists)
-      # checkout falls back to GITHUB_TOKEN, which is all a dry run needs.
+      # as the deploy key. When the secret is empty, checkout falls back to
+      # GITHUB_TOKEN, which can push to main while the ruleset requires no checks.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -163,8 +152,8 @@ jobs:
       # nx release commits and tags locally but does not push. --atomic: the
       # commit and tags land together or not at all. If main moved since
       # checkout (a merge landed), this is rejected and the job stops BEFORE
-      # publishing; dispatch again to release from the new tip. Goes over SSH
-      # as the deploy key, the ruleset's bypass actor for its required checks.
+      # publishing; dispatch again to release from the new tip. The same goes
+      # for a push the ruleset refuses (required checks without the deploy key).
       - name: Push release commit and tags
         if: ${{ !inputs.dry_run }}
         run: git push --atomic --follow-tags origin HEAD:main
@@ -175,9 +164,31 @@ jobs:
       # Deliberately not filtered by `projects`: versioning also bumps and tags
       # the dependents of the listed projects (biome-react follows primitives),
       # and a filter here would tag versions the registry never gets.
+      # The one exclusion is a project that has no release tag at all: it was
+      # never versioned, so its placeholder version (biome-vue's 0.0.0, #24)
+      # isn't in the registry and would go out as a side effect of releasing
+      # something else. Its own first release tags it, which includes it here. A
+      # dry run creates no tag, so there it counts when `projects` names it.
       - name: nx release publish
-        run: npx nx release publish ${{ inputs.first_release && '--first-release' || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          projects=()
+          for project in $(jq -r '.release.projects[]' nx.json); do
+            if [[ -n "$(git tag --list "${project}@*")" ]] ||
+              [[ "$DRY_RUN" == true && ",$RELEASE_PROJECTS," == *",$project,"* ]]; then
+              projects+=("$project")
+            else
+              echo "::notice::Not publishing ${project}: it has never been released (no ${project}@* tag)."
+            fi
+          done
+          if [[ ${#projects[@]} -eq 0 ]]; then
+            echo "::error::No release project has a release tag. Nothing to publish."
+            exit 1
+          fi
+          list=$(IFS=,; echo "${projects[*]}")
+          npx nx release publish "--projects=$list" ${{ inputs.first_release && '--first-release' || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
         env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          RELEASE_PROJECTS: ${{ inputs.projects }}
           # Repo .npmrc reads _authToken=${NODE_AUTH_TOKEN}; GITHUB_TOKEN carries
           # packages:write for this repo's GitHub Packages registry.
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
