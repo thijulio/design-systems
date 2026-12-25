@@ -106,6 +106,9 @@ export type {
   NavItemProps,
 } from './lib/NavList/NavList';
 
+export { SiteHeader } from './lib/SiteHeader/SiteHeader';
+export type { SiteHeaderProps } from './lib/SiteHeader/SiteHeader';
+
 // Feedback
 export { Alert } from './lib/Alert/Alert';
 export type { AlertProps, AlertTone, AlertLive } from './lib/Alert/Alert';
@@ -187,6 +190,9 @@ export type { CarouselProps } from './lib/Carousel/Carousel';
 // Overlays and disclosure
 export { Dialog } from './lib/Dialog/Dialog';
 export type { DialogProps, DialogSize } from './lib/Dialog/Dialog';
+
+export { Drawer } from './lib/Drawer/Drawer';
+export type { DrawerProps, DrawerSide } from './lib/Drawer/Drawer';
 
 export { ThemeScope, useThemeScope } from './lib/ThemeScope/ThemeScope';
 export type {

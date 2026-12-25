@@ -1,0 +1,43 @@
+/* Fixed to the viewport inside the Dialog's overlay, so the overlay's gutter
+   and centring do not apply. Two classes, so these beat the Dialog's own box
+   whatever order the stylesheets load in. */
+.drawer.drawer {
+  position: fixed;
+  inset-block: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  animation: ds-drawer-in 220ms ease-out;
+}
+
+.start {
+  --ds-drawer-from: -2rem;
+  inset-inline-start: 0;
+}
+
+.end {
+  --ds-drawer-from: 2rem;
+  inset-inline-end: 0;
+}
+
+/* sm */
+@media (min-width: 40rem) {
+  .drawer.drawer {
+    max-width: 30rem;
+  }
+}
+
+@keyframes ds-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--ds-drawer-from));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer.drawer {
+    animation: none;
+  }
+}
