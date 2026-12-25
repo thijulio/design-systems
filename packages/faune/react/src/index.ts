@@ -7,6 +7,7 @@ import '@thijulio/primitives/styles.css';
 export {
   Alert,
   Avatar,
+  BackToTop,
   Badge,
   Button,
   Card,
@@ -86,6 +87,7 @@ export type {
   AlertTone,
   AvatarProps,
   AvatarTone,
+  BackToTopProps,
   BadgeProps,
   BadgeTone,
   Breakpoint,

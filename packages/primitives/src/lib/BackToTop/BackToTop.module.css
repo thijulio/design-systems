@@ -1,0 +1,37 @@
+/* Over the page's own content, under its bars, dialogs and toasts. */
+.backToTop {
+  position: fixed;
+  z-index: 3;
+  inset-block-end: calc(
+    var(--ds-space-4) + env(safe-area-inset-bottom, 0px) +
+      var(--ds-back-to-top-offset, 0px)
+  );
+  inset-inline: 0;
+  margin-inline: auto;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+/* What takes focus, or is linked to, stops clear of the button. */
+html:has(.backToTop) {
+  scroll-padding-block-end: calc(
+    var(--ds-space-16) + var(--ds-space-4) + var(--ds-back-to-top-offset, 0px)
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backToTop {
+    animation: ds-back-to-top-arrive 0.2s ease;
+  }
+}
+
+@keyframes ds-back-to-top-arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@media print {
+  .backToTop {
+    display: none;
+  }
+}

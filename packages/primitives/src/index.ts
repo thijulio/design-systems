@@ -94,6 +94,9 @@ export type { CodeProps, CodeSize } from './lib/Code/Code';
 export { SkipLink } from './lib/SkipLink/SkipLink';
 export type { SkipLinkProps } from './lib/SkipLink/SkipLink';
 
+export { BackToTop } from './lib/BackToTop/BackToTop';
+export type { BackToTopProps } from './lib/BackToTop/BackToTop';
+
 export { Link } from './lib/Link/Link';
 export type { LinkProps, LinkTone, LinkUnderline } from './lib/Link/Link';
 

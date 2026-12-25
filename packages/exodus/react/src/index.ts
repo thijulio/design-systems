@@ -97,6 +97,7 @@ export type { SelectProps } from './lib/Select/Select';
 // Shared primitives, re-exported unchanged (no Exodus wrapper needed).
 export {
   Alert,
+  BackToTop,
   Carousel,
   Code,
   Container,
@@ -157,6 +158,7 @@ export type {
   AlertLive,
   AlertProps,
   AlertTone,
+  BackToTopProps,
   ButtonElement,
   ButtonSize,
   CarouselProps,
