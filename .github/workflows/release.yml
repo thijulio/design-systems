@@ -199,9 +199,11 @@ jobs:
       # What the registry holds for each package's current version: `integrity`
       # and `tarball` are the two values a consumer's lockfile records, and
       # reading them otherwise needs a read:packages token. After a dry run
-      # these are the versions already published.
+      # these are the versions already published, and a package previewing its
+      # first release has none.
       - name: Print registry metadata
         env:
+          DRY_RUN: ${{ inputs.dry_run }}
           PROJECTS: ${{ steps.publish.outputs.projects }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -213,5 +215,8 @@ jobs:
               exit 1
             fi
             echo "$spec"
-            npm view "$spec" dist --json
+            if ! npm view "$spec" dist --json; then
+              [[ "$DRY_RUN" == true ]] || exit 1
+              echo "::notice::${spec} is not in the registry yet."
+            fi
           done
