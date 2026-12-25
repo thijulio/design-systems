@@ -57,8 +57,10 @@ export function Example() {
 }
 ```
 
-- **Themes:** set `data-mode="dark"` (Biome) or `data-theme="sage|clay|harbor"`
-  (Exodus) on any ancestor element to switch.
+- **Themes:** set `data-mode="dark"` (Biome, Exodus) or
+  `data-theme="sage|clay|harbor"` (Exodus) on any ancestor element to switch.
+  Exodus needs both attributes on a light subtree inside a dark page;
+  `ThemeScope` writes them.
 - **Tokens only / React Native:** import `@thijulio/<brand>-tokens` for the typed
   token objects, or `@thijulio/<brand>-tokens/tokens.css` for just the vars.
 - **Tailwind consumers:** the DS stays Tailwind-free, but a Tailwind app can read

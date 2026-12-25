@@ -17,7 +17,7 @@
   --ds-danger-soft: var(--danger-soft);
   --ds-text-inverse: var(--accent-on);
   --ds-button-shadow: var(--shadow-xs);
-  --ds-button-secondary-background: var(--accent-on);
+  --ds-button-secondary-background: var(--paper);
   --ds-button-secondary-foreground: var(--accent-fg);
   --ds-button-secondary-border: var(--n-300);
   --ds-button-secondary-hover-border: var(--accent-400);
@@ -26,7 +26,7 @@
   --ds-button-soft-hover-foreground: var(--accent-fg);
   --ds-button-ghost-foreground: var(--accent-fg);
   --ds-button-ghost-hover-background: var(--accent-soft);
-  --ds-button-danger-outline-background: var(--accent-on);
+  --ds-button-danger-outline-background: var(--paper);
 }
 .sm {
   --ds-radius-control: var(--radius-sm);

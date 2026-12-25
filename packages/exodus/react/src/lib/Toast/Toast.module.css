@@ -3,7 +3,7 @@
    tokens. These vars also reach the toast's children, so each one keeps an
    AA value there (--ds-text-secondary is the toast's lighter body copy). */
 .compat {
-  --ds-surface-raised: var(--accent-on);
+  --ds-surface-raised: var(--paper);
   --ds-border-subtle: var(--n-200);
   --ds-radius-sm: var(--radius-sm);
   --ds-radius-lg: var(--radius-lg);

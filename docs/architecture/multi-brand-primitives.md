@@ -38,7 +38,7 @@ check consumer class overrides. This is a targeted compatibility regression
 test with shared styles deliberately loaded last, not a reliance on import order.
 It is not byte-for-byte certification of every historical published artifact.
 Raw shared-component stories also exercise the new contract independently of
-the wrappers, including Biome light/dark and Exodus Sage/Clay/Harbor.
+the wrappers, including Biome and Exodus light/dark and Exodus Sage/Clay/Harbor.
 
 Biome aliases status colors to its own palette rather than borrowing another
 brand's tones. Its shared inverse text uses the raised bone color for the
@@ -53,8 +53,16 @@ automatically re-resolve aliased semantic snapshots.
 Theme overlays must re-emit aliases whose source tokens change. CSS variables
 resolve references where they are declared, before inheritance: aliases only on
 `:root` would keep the page theme inside a differently themed subtree. Biome's
-dark overlay and all Exodus accent overlays rebind their affected aliases;
-browser stories verify nested dark, Harbor, and Sage scopes.
+dark overlay and all Exodus mode and accent overlays rebind their affected
+aliases;
+browser stories verify nested dark, Harbor, and Sage scopes. Exodus crosses two
+modes with three accents: `src/tokens/light` holds the colours of the default
+and doubles as the `[data-mode="light"]` overlay, `src/themes/dark` mirrors it
+(`verify.mjs` fails on a token only one of them sets), and a `dark-<accent>`
+overlay per accent covers both attributes. In dark mode the neutral and accent
+ramps turn over, so a step keeps its role: `--n-900` is always the strongest
+text. `--paper` is the raised surface and `--accent-on` the ink on the accent;
+they are both white in light mode only.
 
 ## Adding another brand
 
