@@ -11,6 +11,7 @@ const tokensOnly = await readFile(join(dist, 'exodus-tokens.css'), 'utf-8');
 
 assert.match(css, /:root \{/, 'token vars not bundled');
 assert.match(css, /\[data-theme="clay"\]/, 'theme overlay not bundled');
+assert.match(css, /\[data-mode="dark"\]/, 'dark overlay not bundled');
 assert.match(css, /background: var\(--n-50\)/, 'base body style missing');
 assert.match(css, /@keyframes exo-shimmer/, 'keyframes missing');
 assert.match(css, /:focus-visible/, 'focus ring missing');
@@ -21,6 +22,11 @@ assert.ok(
   'exodus.css does not start with exodus-tokens.css',
 );
 assert.match(tokensOnly, /:root \{/, 'tokens-only entry has no token vars');
+assert.match(
+  tokensOnly,
+  /\[data-mode='dark'\] \{\s*color-scheme: dark;/,
+  'tokens-only entry leaves native controls light in dark mode',
+);
 assert.doesNotMatch(
   tokensOnly,
   /:focus-visible|@keyframes|^body\s*\{/m,

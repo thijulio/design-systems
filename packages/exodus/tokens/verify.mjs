@@ -27,8 +27,8 @@ assert.match(css, /--tone-teal-dot: #2f8a85;/, 'status tone missing');
 // subtree does not inherit :root's computed sage value.
 assert.equal(
   css.match(/--ds-focus: var\(--accent\);/g)?.length,
-  4,
-  'ds-focus is not the solid accent in :root and every theme',
+  9,
+  'ds-focus is not the solid accent in :root and every mode and theme',
 );
 
 // Three accent theme overlays, each reskinning only the accent ramp.
@@ -61,7 +61,7 @@ assert.match(
 );
 assert.match(
   nativeThemes,
-  /themes = \{ "sage": theme0, "clay": theme1, "harbor": theme2 \}/,
+  /themes = \{ "light": theme0, "dark": theme1, "sage": theme2, "clay": theme3, "harbor": theme4, "dark-sage": theme5, "dark-clay": theme6, "dark-harbor": theme7 \}/,
   'native themes barrel missing',
 );
 
@@ -112,6 +112,8 @@ const manifest = JSON.parse(
 );
 const entry = (name, tokens = manifest.tokens) =>
   tokens.find((t) => t.name === name);
+const themeTokens = (name) =>
+  manifest.themes.find((theme) => theme.name === name)?.tokens ?? [];
 assert.equal(manifest.version, 1, 'manifest version changed');
 
 // Manifest names are exactly the custom properties each tokens.css block declares.
@@ -205,14 +207,20 @@ assert.equal(
 assert.deepEqual(
   manifest.themes.map((t) => [t.name, t.selector]),
   [
+    ['light', '[data-mode="light"]'],
+    ['dark', '[data-mode="dark"]'],
     ['sage', '[data-theme="sage"]'],
     ['clay', '[data-theme="clay"]'],
     ['harbor', '[data-theme="harbor"]'],
+    ...['sage', 'clay', 'harbor'].map((name) => [
+      `dark-${name}`,
+      `[data-mode="dark"][data-theme="${name}"], [data-mode="dark"] [data-theme="${name}"]:not([data-mode="light"])`,
+    ]),
   ],
   'manifest themes altered',
 );
 assert.equal(
-  entry('--accent-600', manifest.themes[1].tokens)?.value,
+  entry('--accent-600', themeTokens('clay'))?.value,
   '#a44a2b',
   'clay manifest value missing',
 );
@@ -228,7 +236,16 @@ for (const name of [
   assert.ok(entry(name), `${name} missing`);
 }
 
-// --ds-border-strong outlines a control, so it needs 3:1 on both surfaces.
+// --- Light and dark: same tokens, and legible in every accent ---
+
+// A token one mode sets and the other does not would leak from the page into a
+// subtree of the other mode.
+assert.deepEqual(
+  listed(themeTokens('light')),
+  listed(themeTokens('dark')),
+  'light and dark do not set the same tokens',
+);
+
 const rgba = (value) => {
   const hex = /^#([0-9a-f]{6})$/i.exec(value);
   if (hex) {
@@ -248,16 +265,79 @@ const luminance = (rgb) => {
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
-for (const surface of ['--ds-surface', '--ds-surface-raised']) {
-  const bg = rgba(entry(surface).value);
-  const [r, g, b, a] = rgba(entry('--ds-border-strong').value);
-  const line = [r, g, b].map((c, i) => c * a + bg[i] * (1 - a));
-  const [hi, lo] = [luminance(line), luminance(bg)].sort((x, y) => y - x);
-  const ratio = (hi + 0.05) / (lo + 0.05);
-  assert.ok(
-    ratio >= 3,
-    `--ds-border-strong is ${ratio.toFixed(2)}:1 on ${surface} (needs 3)`,
-  );
+const contrast = (foreground, background) => {
+  const bg = rgba(background);
+  const [r, g, b, a] = rgba(foreground);
+  const ink = [r, g, b].map((c, i) => c * a + bg[i] * (1 - a));
+  const [hi, lo] = [luminance(ink), luminance(bg)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+const SURFACES = ['--ds-surface', '--ds-surface-raised', '--ds-surface-sunken'];
+const on = (backgrounds, foregrounds, minimum) =>
+  backgrounds.flatMap((bg) => foregrounds.map((fg) => [fg, bg, minimum]));
+const TONES = ['neutral', 'amber', 'blue', 'green', 'teal', 'violet', 'red'];
+const PAIRS = [
+  ...on(
+    SURFACES,
+    ['--ds-text', '--ds-text-secondary', '--ds-text-soft', '--ds-text-muted'],
+    4.5,
+  ),
+  ...on(SURFACES, ['--ds-accent-fg', '--ds-accent-fg-hover'], 4.5),
+  // --ds-border-strong outlines a control.
+  ...on(SURFACES.slice(0, 2), ['--ds-border-strong', '--ds-focus'], 3),
+  ['--ds-on-brand', '--ds-brand', 4.5],
+  ['--ds-on-brand', '--ds-brand-hover', 4.5],
+  ['--ds-on-accent', '--ds-accent', 4.5],
+  ['--ds-on-accent', '--ds-accent-hover', 4.5],
+  ['--ds-accent-fg', '--ds-accent-soft', 4.5],
+  ['--ds-accent-fg-hover', '--ds-accent-soft', 4.5],
+  // The Exodus soft button on hover.
+  ['--accent-fg', '--accent-200', 4.5],
+  ['--ds-text-inverse', '--ds-surface-inverse', 4.5],
+  ['--ds-text-inverse', '--ds-danger', 4.5],
+  ['--ds-danger', '--ds-surface-raised', 4.5],
+  ['--ds-on-warning', '--ds-warning', 4.5],
+  ['--ds-on-highlight', '--ds-highlight', 4.5],
+  ...['success', 'warning', 'danger', 'info'].map((name) => [
+    `--ds-${name}-fg`,
+    `--ds-${name}-soft`,
+    4.5,
+  ]),
+  ...TONES.map((name) => [`--tone-${name}-fg`, `--tone-${name}-soft`, 4.5]),
+];
+
+const failures = [];
+for (const mode of ['light', 'dark']) {
+  for (const accent of ['sage', 'clay', 'harbor']) {
+    // In cascade order, as an element with both attributes resolves them.
+    const overlays = [
+      mode,
+      accent,
+      ...(mode === 'dark' ? [`dark-${accent}`] : []),
+    ];
+    const values = new Map(
+      [manifest.tokens, ...overlays.map(themeTokens)]
+        .flat()
+        .map((token) => [token.name, token]),
+    );
+    const resolve = (name) => {
+      const token = values.get(name);
+      assert.ok(token, `${name} missing`);
+      return token.references.length === 1
+        ? resolve(token.references[0])
+        : token.value;
+    };
+    for (const [fg, bg, minimum] of PAIRS) {
+      const ratio = contrast(resolve(fg), resolve(bg));
+      if (ratio < minimum) {
+        failures.push(
+          `${mode} ${accent}: ${fg} on ${bg} is ${ratio.toFixed(2)}:1 (needs ${minimum})`,
+        );
+      }
+    }
+  }
 }
+assert.deepEqual(failures, [], 'text or controls below AA contrast');
 
 console.log('✓ @thijulio/exodus-tokens output verified');

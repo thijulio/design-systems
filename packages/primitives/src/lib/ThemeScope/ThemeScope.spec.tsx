@@ -86,6 +86,21 @@ describe('ThemeScope', () => {
     expect(screen.getByTestId('probe')).toHaveTextContent('clay/dark');
   });
 
+  it('repeats the enclosing mode on a nested theme, and the theme on a nested mode', () => {
+    render(
+      <ThemeScope theme="harbor" mode="dark">
+        <ThemeScope theme="clay" data-testid="theme" />
+        <ThemeScope mode="light" data-testid="mode" />
+        <ThemeScope data-testid="neither" />
+      </ThemeScope>,
+    );
+    expect(screen.getByTestId('theme')).toHaveAttribute('data-mode', 'dark');
+    expect(screen.getByTestId('theme')).toHaveAttribute('data-theme', 'clay');
+    expect(screen.getByTestId('mode')).toHaveAttribute('data-mode', 'light');
+    expect(screen.getByTestId('mode')).toHaveAttribute('data-theme', 'harbor');
+    expect(screen.getByTestId('neither')).not.toHaveAttribute('data-mode');
+  });
+
   it('passes the enclosing theme on when its own is unset', () => {
     render(
       <ThemeScope theme="harbor">

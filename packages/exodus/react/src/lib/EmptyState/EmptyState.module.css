@@ -2,7 +2,7 @@
    Keep shared markup while resolving its skin from the legacy Exodus tokens. */
 .compat {
   --ds-font-body: var(--font-sans);
-  --ds-surface-raised: var(--accent-on);
+  --ds-surface-raised: var(--paper, var(--accent-on));
   --ds-border: var(--n-300);
   --ds-radius-lg: var(--radius-lg);
   --ds-accent-soft: var(--accent-soft);

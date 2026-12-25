@@ -64,8 +64,8 @@ const SECTIONS: ColorSection[] = [
   {
     title: 'Neutrals — warm stone',
     description:
-      'Warm, not cool grey. Surfaces 50/100, borders 200/300, text 700/900.',
-    match: (t) => t.name.startsWith('--n-'),
+      'Warm, not cool grey. Surfaces 50/100, paper for cards, borders 200/300, text 700/900. The ramp turns over in dark mode.',
+    match: (t) => t.name.startsWith('--n-') || t.name === '--paper',
   },
   {
     title: 'Semantics — fixed meaning',
@@ -111,6 +111,19 @@ export const Colors: Story = {
       notes={NOTES}
     />
   ),
+};
+
+export const ColorsDark: Story = {
+  ...Colors,
+  name: 'Colors (dark)',
+  globals: { mode: 'dark' },
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await expectCompleteColorCatalog(canvasElement, manifest, {
+      sections: SECTIONS,
+      notes: NOTES,
+    });
+  },
 };
 
 export const Themes: Story = {
@@ -356,7 +369,7 @@ export const Spacing: Story = {
                   style={{
                     width: 90,
                     height: 60,
-                    background: '#fff',
+                    background: 'var(--paper)',
                     borderRadius: 'var(--radius-lg)',
                     boxShadow: `var(${v})`,
                     marginBottom: 8,

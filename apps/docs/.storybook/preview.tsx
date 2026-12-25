@@ -99,13 +99,16 @@ const preview: Preview = {
   // Globals only (no `toolbar`): the toolbar UI is the manager addon
   // (.storybook/manager.tsx) — a design-system picker (which also sets
   // `designSystem`, the brand shared stories render in) plus the active design
-  // system's theme control (Biome mode, Exodus accent).
+  // system's theme controls (Biome and Exodus mode, Exodus accent).
   globalTypes: {
     designSystem: {
       description: 'Design system the shared Components stories render in',
       defaultValue: DEFAULT_DESIGN_SYSTEM,
     },
-    mode: { description: 'Biome light / dark', defaultValue: 'light' },
+    mode: {
+      description: 'Biome and Exodus light / dark',
+      defaultValue: 'light',
+    },
     accent: { description: 'Exodus accent theme', defaultValue: 'sage' },
   },
   decorators: [withBrandTokens],

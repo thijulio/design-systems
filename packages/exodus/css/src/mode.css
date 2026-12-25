@@ -1,0 +1,10 @@
+/* Exodus — colour mode. Native controls, scrollbars and form autofill follow
+   the mode of the element they sit in. */
+
+[data-mode='light'] {
+  color-scheme: light;
+}
+
+[data-mode='dark'] {
+  color-scheme: dark;
+}

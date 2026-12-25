@@ -28,19 +28,25 @@ const BRANDED_STORY_DIRS = DESIGN_SYSTEMS.map(
   (ds) => `**/src/${ds.toLowerCase()}/**`,
 );
 
-function storybookProject(designSystem: DesignSystem, order: number) {
-  const isDefault = designSystem === DEFAULT_DESIGN_SYSTEM;
+function storybookProject(
+  designSystem: DesignSystem,
+  order: number,
+  mode: 'light' | 'dark' = 'light',
+) {
+  // Branded stories that need dark mode set it themselves (`ColorsDark`).
+  const runsBranded =
+    designSystem === DEFAULT_DESIGN_SYSTEM && mode === 'light';
   return {
     extends: true,
     plugins: [
       storybookTest({
         configDir: path.join(dirname, '.storybook'),
-        initialGlobals: { [DESIGN_SYSTEM_GLOBAL]: designSystem },
+        initialGlobals: { [DESIGN_SYSTEM_GLOBAL]: designSystem, mode },
       }),
     ],
     test: {
-      name: `storybook:${designSystem.toLowerCase()}`,
-      exclude: isDefault ? [] : BRANDED_STORY_DIRS,
+      name: `storybook:${designSystem.toLowerCase()}${mode === 'dark' ? '-dark' : ''}`,
+      exclude: runsBranded ? [] : BRANDED_STORY_DIRS,
       sequence: { groupOrder: order },
       // Test files share one page per browser worker instead of a fresh
       // iframe each, so Vite serves the module graph once per worker, not
@@ -78,7 +84,10 @@ export default defineConfig({
           environment: 'node',
         },
       },
-      ...DESIGN_SYSTEMS.map(storybookProject),
+      ...DESIGN_SYSTEMS.map((name, order) => storybookProject(name, order)),
+      // The shared components in Exodus dark: its component skins and the axe
+      // contrast gate, which the token check alone cannot see.
+      storybookProject('Exodus', DESIGN_SYSTEMS.length, 'dark'),
     ],
   },
 });

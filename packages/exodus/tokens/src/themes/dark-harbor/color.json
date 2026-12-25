@@ -1,0 +1,50 @@
+{
+  "accent-50": {
+    "value": "#17212b"
+  },
+  "accent-100": {
+    "value": "#28405a"
+  },
+  "accent-200": {
+    "value": "#355374"
+  },
+  "accent-300": {
+    "value": "#466d97"
+  },
+  "accent-400": {
+    "value": "#5e8fc0"
+  },
+  "accent-500": {
+    "value": "#7aabdb"
+  },
+  "accent-600": {
+    "value": "#94c1ee"
+  },
+  "accent-700": {
+    "value": "#c4dff9"
+  },
+  "accent-800": {
+    "value": "#d6e9fb"
+  },
+  "accent-900": {
+    "value": "#e9f3fd"
+  },
+  "accent": {
+    "value": "{accent-600}"
+  },
+  "accent-strong": {
+    "value": "{accent-700}"
+  },
+  "accent-soft": {
+    "value": "{accent-100}"
+  },
+  "accent-on": {
+    "value": "#171412"
+  },
+  "accent-fg": {
+    "value": "{accent-700}"
+  },
+  "accent-ring": {
+    "value": "{accent-100}"
+  }
+}

@@ -192,18 +192,18 @@ function DesignSystemTool() {
 
 type ThemeConfig = {
   globalKey: string;
-  designSystem: DesignSystem;
+  designSystems: DesignSystem[];
   label: string;
   items: { value: string; title: string }[];
 };
 
-// Each control drives one design system's theme axis and only shows on that
-// design system's stories (shared ones included while it is the active
-// design system). Faune is light-only, so it has none.
+// Each control drives one theme axis and only shows on the stories of the
+// design systems that have it (shared ones included while one of them is the
+// active design system). Faune is light-only, so it has none.
 const THEMES: ThemeConfig[] = [
   {
     globalKey: 'mode',
-    designSystem: 'Biome',
+    designSystems: ['Biome', 'Exodus'],
     label: 'Mode',
     items: [
       { value: 'light', title: 'Light' },
@@ -212,7 +212,7 @@ const THEMES: ThemeConfig[] = [
   },
   {
     globalKey: 'accent',
-    designSystem: 'Exodus',
+    designSystems: ['Exodus'],
     label: 'Theme',
     items: [
       { value: 'sage', title: 'Sage' },
@@ -232,7 +232,7 @@ function ThemeTool({ config }: { config: ThemeConfig }) {
     story?.title,
     globals[DESIGN_SYSTEM_GLOBAL],
   );
-  if (active !== config.designSystem) return null;
+  if (!active || !config.designSystems.includes(active)) return null;
 
   const current = globals[config.globalKey] as string;
   const item = config.items.find((i) => i.value === current) ?? config.items[0];
@@ -260,7 +260,7 @@ addons.register(ADDON_ID, () => {
   THEMES.forEach((config) => {
     addons.add(`thijulio/brand-theme/${config.globalKey}`, {
       type: types.TOOL,
-      title: `${config.designSystem} ${config.label.toLowerCase()}`,
+      title: `${config.designSystems.join(' / ')} ${config.label.toLowerCase()}`,
       match: ({ viewMode }) => viewMode === 'story' || viewMode === 'docs',
       render: () => <ThemeTool config={config} />,
     });

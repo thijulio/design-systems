@@ -96,6 +96,7 @@
       "faune-tokens",
       "faune-css",
       "faune-react",
+      "pet-icons",
       "primitives"
     ],
     "projectsRelationship": "independent",

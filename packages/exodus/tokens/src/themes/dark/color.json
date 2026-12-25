@@ -1,0 +1,164 @@
+{
+  "paper": {
+    "value": "#242220"
+  },
+  "n": {
+    "50": {
+      "value": "#141312"
+    },
+    "100": {
+      "value": "#2d2a26"
+    },
+    "200": {
+      "value": "#38342f"
+    },
+    "300": {
+      "value": "#4a453d"
+    },
+    "400": {
+      "value": "#857e70"
+    },
+    "500": {
+      "value": "#958e7f"
+    },
+    "600": {
+      "value": "#aba596"
+    },
+    "700": {
+      "value": "#c9c4b8"
+    },
+    "800": {
+      "value": "#dedad1"
+    },
+    "900": {
+      "value": "#f4f2ec"
+    }
+  },
+  "success": {
+    "value": "#6cc08a"
+  },
+  "success-soft": {
+    "value": "#254a31"
+  },
+  "success-fg": {
+    "value": "#b9e6c5"
+  },
+  "warning": {
+    "value": "#e0b052"
+  },
+  "warning-soft": {
+    "value": "#4d3c17"
+  },
+  "warning-fg": {
+    "value": "#f5d692"
+  },
+  "danger": {
+    "value": "#f0907a"
+  },
+  "danger-soft": {
+    "value": "#5a2b20"
+  },
+  "danger-fg": {
+    "value": "#ffc3b3"
+  },
+  "info": {
+    "value": "#82b0de"
+  },
+  "info-soft": {
+    "value": "#24405d"
+  },
+  "info-fg": {
+    "value": "#c0daf5"
+  },
+  "success-border": {
+    "value": "#3a6b49"
+  },
+  "warning-border": {
+    "value": "#6e5722"
+  },
+  "danger-border": {
+    "value": "#7d4032"
+  },
+  "info-border": {
+    "value": "#385d83"
+  },
+  "tone": {
+    "neutral": {
+      "soft": {
+        "value": "#38342f"
+      },
+      "fg": {
+        "value": "#c9c4b8"
+      },
+      "dot": {
+        "value": "#958e7f"
+      }
+    },
+    "amber": {
+      "soft": {
+        "value": "#4d3c17"
+      },
+      "fg": {
+        "value": "#f5d692"
+      },
+      "dot": {
+        "value": "#e0b052"
+      }
+    },
+    "blue": {
+      "soft": {
+        "value": "#24405d"
+      },
+      "fg": {
+        "value": "#c0daf5"
+      },
+      "dot": {
+        "value": "#82b0de"
+      }
+    },
+    "green": {
+      "soft": {
+        "value": "#254a31"
+      },
+      "fg": {
+        "value": "#b9e6c5"
+      },
+      "dot": {
+        "value": "#6cc08a"
+      }
+    },
+    "teal": {
+      "soft": {
+        "value": "#1d4745"
+      },
+      "fg": {
+        "value": "#aee3df"
+      },
+      "dot": {
+        "value": "#5fbdb7"
+      }
+    },
+    "violet": {
+      "soft": {
+        "value": "#3d3460"
+      },
+      "fg": {
+        "value": "#d6ccf5"
+      },
+      "dot": {
+        "value": "#a692e0"
+      }
+    },
+    "red": {
+      "soft": {
+        "value": "#5a2b20"
+      },
+      "fg": {
+        "value": "#ffc3b3"
+      },
+      "dot": {
+        "value": "#f0907a"
+      }
+    }
+  }
+}

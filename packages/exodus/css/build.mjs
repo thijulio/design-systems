@@ -15,7 +15,8 @@ const tokensCss = await readFile(
 );
 
 const read = (file) => readFile(join(src, file), 'utf-8');
-const [reset, base, motion] = await Promise.all([
+const [mode, reset, base, motion] = await Promise.all([
+  read('mode.css'),
   read('reset.css'),
   read('base.css'),
   read('motion.css'),
@@ -27,12 +28,14 @@ await mkdir(dist, { recursive: true });
 const fontsCss = await buildFonts({ packageRoot: here, outDir: dist, fonts });
 
 // @font-face rules lead the bundle, ahead of the tokens that name the families.
-const tokensOnly = [fontsCss.trim(), tokensCss.trim()].join('\n\n');
+const tokensOnly = [fontsCss.trim(), tokensCss.trim(), mode.trim()].join(
+  '\n\n',
+);
 const bundle =
   [tokensOnly, reset.trim(), base.trim(), motion.trim()].join('\n\n') + '\n';
 
 await writeFile(join(dist, 'exodus.css'), bundle);
-// Fonts + tokens only (no reset/base/motion), for apps that bring their own
+// Fonts, tokens and colour mode only (no reset/base/motion), for apps that bring their own
 // element styles but want the brand's variables and faces.
 await writeFile(join(dist, 'exodus-tokens.css'), `${tokensOnly}\n`);
 console.log(
