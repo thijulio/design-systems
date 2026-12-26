@@ -12,6 +12,8 @@ export const scottishFold = defineBreed({
     gray: ['#a7adb5', '#868d97', '#c3c8ce'],
     cream: ['#f4dcb7', '#dcbc8d', '#fdf0d9'],
     white: ['#fffdf8', '#ddd4c6', '#ffffff'],
+    black: ['#4b4a52', '#36353c', '#5f5e67'],
+    red: ['#e8a467', '#cf8243', '#f5cba0'],
   },
   draw: (pen, [a, b, c]) => ({
     body: catBody(pen, b, c),

@@ -20,6 +20,8 @@ export const tuxedo = defineBreed({
     black: ['#3a3f49', '#2b2f37'],
     gray: ['#8792a0', '#6f7a88'],
     orange: ['#ea9c5e', '#d98546'],
+    chocolate: ['#8a6350', '#6f4d3d'],
+    cream: ['#f0d6b0', '#ddbd90'],
   },
   draw: (pen, [a, b]) => ({
     body: catBody(pen, b, '#eee4d6'),

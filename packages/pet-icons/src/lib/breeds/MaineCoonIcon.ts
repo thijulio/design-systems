@@ -14,6 +14,11 @@ export const maineCoon = defineBreed({
     brown: ['#ad8157', '#8a6240', '#523622', '#f2ddbd'],
     silver: ['#b9bfc5', '#98a0a8', '#545c66', '#f8f8f5'],
     red: ['#e59556', '#cd7a3b', '#a65824', '#fdeacb'],
+    black: ['#4b4a52', '#36353c', '#2a292f', '#77747d'],
+    blue: ['#98a3af', '#7c8894', '#5b6672', '#dde2e7'],
+    cream: ['#f1d9b2', '#dcb986', '#c0935c', '#fff4df'],
+    white: ['#fffdf8', '#e6ddcf', '#ece4d8', '#ffffff'],
+    tortie: ['#5f493e', '#46362f', '#d08a4c', '#ecd0ac'],
   },
   draw: (pen, [a, b, s, w]) => ({
     body:

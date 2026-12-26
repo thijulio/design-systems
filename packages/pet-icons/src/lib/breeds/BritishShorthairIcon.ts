@@ -13,6 +13,10 @@ export const britishShorthair = defineBreed({
     blue: ['#9dacb9', '#8494a3', '#b4c0cb'],
     cream: ['#f0d6b0', '#ddbd90', '#f9e8cd'],
     chocolate: ['#8a6350', '#6f4d3d', '#a07a66'],
+    black: ['#4b4a52', '#36353c', '#5f5e67'],
+    red: ['#e8a467', '#cf8243', '#f5cba0'],
+    white: ['#fffdf8', '#e4dccf', '#ffffff'],
+    lilac: ['#cfbdb8', '#b29e99', '#e0d2ce'],
   },
   draw: (pen, [a, b, m]) => ({
     body:

@@ -12,6 +12,7 @@ export const sphynx = defineBreed({
     pink: ['#f3c6b4', '#dfa592', '#f9dccf'],
     gray: ['#b7aeb1', '#978d92', '#cbc3c5'],
     bicolor: ['#f3c6b4', '#8b7f86', '#f9dccf'],
+    black: ['#6d6469', '#514a4f', '#877d82'],
   },
   draw: (pen, [a, b, c]) => ({
     body:

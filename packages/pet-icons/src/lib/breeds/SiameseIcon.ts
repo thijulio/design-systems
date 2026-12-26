@@ -13,6 +13,8 @@ export const siamese = defineBreed({
     seal: ['#f6ead9', '#e3d0b6', '#5c4438', '#7a5b4b'],
     blue: ['#f1eff0', '#d9d8dd', '#6d7788', '#8b95a5'],
     lilac: ['#faf0ea', '#ead9d1', '#b59a99', '#cbb3b0'],
+    chocolate: ['#f8ede0', '#e8d7c2', '#94694f', '#ae8468'],
+    red: ['#fbf0e2', '#eedabf', '#dc9459', '#ebb688'],
   },
   draw: (pen, [a, b, k, l]) => ({
     body:

@@ -14,6 +14,8 @@ export const shihTzu = defineBreed({
     'gold-and-white': ['#d9a05f', '#c1864a'],
     'black-and-white': ['#4c4a50', '#38363c'],
     liver: ['#94664c', '#774c36'],
+    gray: ['#9aa0a8', '#7d848d'],
+    white: ['#fbf6ec', '#e6dccb'],
   },
   draw: (pen, [a, b]) => ({
     body: pen.path('M14 92c0-15 13-24 34-24s34 9 34 24Z', '#efe6d6'),

@@ -11,6 +11,7 @@ export const schnauzer = defineBreed({
   coats: {
     'salt-and-pepper': ['#8d949c', '#666d76', '#f1f1ec'],
     black: ['#48494f', '#313238', '#77797f'],
+    white: ['#f7f1e6', '#ddd3c2', '#ffffff'],
   },
   draw: (pen, [a, b, w]) => ({
     body: dogBody(pen, b, a),

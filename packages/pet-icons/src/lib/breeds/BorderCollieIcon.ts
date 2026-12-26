@@ -13,6 +13,7 @@ export const borderCollie = defineBreed({
     black: ['#3b3d45', '#292b32'],
     red: ['#a3603c', '#7f4628'],
     'blue-merle': ['#93a0ae', '#5c6876'],
+    chocolate: ['#7d5540', '#5f3d2c'],
   },
   draw: (pen, [a, b]) => ({
     body:

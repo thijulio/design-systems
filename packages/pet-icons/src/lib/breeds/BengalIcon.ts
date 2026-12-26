@@ -13,6 +13,7 @@ export const bengal = defineBreed({
     golden: ['#e3a657', '#cf8d3d', '#6b4022', '#fbe6c0'],
     snow: ['#f1e4cf', '#dfcdb0', '#97765a', '#fffaf0'],
     silver: ['#c6cacd', '#a9aeb3', '#3f434a', '#f7f7f4'],
+    black: ['#4d494d', '#393639', '#262427', '#7b757a'],
   },
   draw: (pen, [a, b, s, w]) => ({
     body:

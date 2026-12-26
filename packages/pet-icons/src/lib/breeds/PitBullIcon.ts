@@ -14,6 +14,10 @@ export const pitBull = defineBreed({
     blue: ['#8b97a6', '#707c8b'],
     brown: ['#a06a46', '#80502f'],
     black: ['#454348', '#322f35'],
+    brindle: ['#6a5142', '#4c392e'],
+    fawn: ['#dfb683', '#c4955c'],
+    red: ['#c67c4a', '#a56033'],
+    white: ['#fbf6ec', '#e2d8c8'],
   },
   draw: (pen, [a, b]) => ({
     body:

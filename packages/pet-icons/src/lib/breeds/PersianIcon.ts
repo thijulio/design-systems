@@ -13,6 +13,9 @@ export const persian = defineBreed({
     cream: ['#f7e6cb', '#e6cba3', '#fff5e3'],
     white: ['#fffdf8', '#ebe4d8', '#ffffff'],
     gray: ['#b3bac3', '#949da8', '#c8ced5'],
+    black: ['#4b4a52', '#36353c', '#5f5e67'],
+    red: ['#e8a467', '#cf8243', '#f5cba0'],
+    chocolate: ['#8a6350', '#6f4d3d', '#a07a66'],
   },
   draw: (pen, [a, b, m]) => ({
     body:

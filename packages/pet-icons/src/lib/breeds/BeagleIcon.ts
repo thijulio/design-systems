@@ -12,6 +12,7 @@ export const beagle = defineBreed({
   coats: {
     tricolor: ['#d9924f', '#8a5030', WHITE, '#5a3a2b'],
     lemon: ['#efc986', '#dba75c', WHITE, '#dba75c'],
+    red: ['#cf8048', '#b3632f', WHITE, '#b3632f'],
   },
   draw: (pen, [a, b, w, s]) => ({
     body: dogBody(pen, s, '#eee2d0'),
