@@ -48,7 +48,7 @@ export function Example() {
 ```
 
 - **Themes:** set `data-mode="dark"` (Biome, Exodus) or
-  `data-theme="sage|clay|harbor"` (Exodus) on any ancestor element to switch.
+  `data-theme="graphite|sage|clay|harbor"` (Exodus) on any ancestor element to switch.
   Exodus needs both attributes on a light subtree inside a dark page;
   `ThemeScope` writes them.
 - **Tokens only / React Native:** import `@thijulio/<brand>-tokens` for the typed

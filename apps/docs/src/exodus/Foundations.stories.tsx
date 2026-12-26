@@ -58,13 +58,13 @@ const SECTIONS: ColorSection[] = [
   {
     title: 'Accent — theme-driven',
     description:
-      'The brand ramp reskins per data-theme (Sage default). Switch theme in the toolbar; see Themes.',
+      'The brand ramp reskins per data-theme (Graphite default). Switch theme in the toolbar; see Themes.',
     match: (t) => t.name.startsWith('--accent'),
   },
   {
-    title: 'Neutrals — warm stone',
+    title: 'Neutrals — paper grey',
     description:
-      'Warm, not cool grey. Surfaces 50/100, paper for cards, borders 200/300, text 700/900. The ramp turns over in dark mode.',
+      'Almost without colour, so photos and section colours carry the page. Surfaces 50/100, paper for cards, borders 200/300, text 700/900. The ramp turns over in dark mode.',
     match: (t) => t.name.startsWith('--n-') || t.name === '--paper',
   },
   {
@@ -78,6 +78,12 @@ const SECTIONS: ColorSection[] = [
     description:
       "Lifecycle states map onto these; a state's colour never themes.",
     match: (t) => t.name.startsWith('--tone-'),
+  },
+  {
+    title: 'Sections — page backgrounds',
+    description:
+      'Grounds for whole sections of a page. The light ones carry --section-on, the deep ones (navy, forest, berry, russet, bark, umber, slate, night) --section-on-deep. Both turn dark in dark mode; never reskin with the accent theme.',
+    match: (t) => t.source === 'section.json',
   },
   {
     title: 'Contract — --ds-*',
@@ -130,11 +136,12 @@ export const Themes: Story = {
   render: () => (
     <Section
       title="Accent themes"
-      desc="Same aliases, three ramps — profile-type theming via data-theme."
+      desc="Same aliases, four ramps — profile-type theming via data-theme."
     >
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
         {[
-          ['sage', 'default'],
+          ['graphite', 'default'],
+          ['sage', 'breeder'],
           ['clay', 'rescue'],
           ['harbor', 'association'],
         ].map(([theme, use]) => (
@@ -361,7 +368,7 @@ export const Spacing: Story = {
             ))}
           </div>
         </Section>
-        <Section title="Elevation — warm-tinted">
+        <Section title="Elevation">
           <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
             {shadows.map(([v, label]) => (
               <div key={v} style={{ textAlign: 'center' }}>

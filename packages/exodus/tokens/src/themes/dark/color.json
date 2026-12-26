@@ -1,37 +1,37 @@
 {
   "paper": {
-    "value": "#242220"
+    "value": "#222325"
   },
   "n": {
     "50": {
-      "value": "#141312"
+      "value": "#121315"
     },
     "100": {
-      "value": "#2d2a26"
+      "value": "#292b2d"
     },
     "200": {
-      "value": "#38342f"
+      "value": "#333537"
     },
     "300": {
-      "value": "#4a453d"
+      "value": "#444648"
     },
     "400": {
-      "value": "#857e70"
+      "value": "#7d7f81"
     },
     "500": {
-      "value": "#958e7f"
+      "value": "#8d8f91"
     },
     "600": {
-      "value": "#aba596"
+      "value": "#a4a5a8"
     },
     "700": {
-      "value": "#c9c4b8"
+      "value": "#c3c4c7"
     },
     "800": {
-      "value": "#dedad1"
+      "value": "#d9dadd"
     },
     "900": {
-      "value": "#f4f2ec"
+      "value": "#f0f2f5"
     }
   },
   "success": {
@@ -85,13 +85,13 @@
   "tone": {
     "neutral": {
       "soft": {
-        "value": "#38342f"
+        "value": "#333537"
       },
       "fg": {
-        "value": "#c9c4b8"
+        "value": "#c3c4c7"
       },
       "dot": {
-        "value": "#958e7f"
+        "value": "#8d8f91"
       }
     },
     "amber": {

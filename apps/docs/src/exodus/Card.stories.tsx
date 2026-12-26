@@ -65,7 +65,7 @@ export const Default: Story = {
     const card = within(canvasElement).getByText(/standard white surface/i);
     const style = getComputedStyle(card);
     await expect(style.backgroundColor).toBe('rgb(255, 255, 255)');
-    await expect(style.borderColor).toBe('rgb(227, 224, 217)');
+    await expect(style.borderColor).toBe('rgb(223, 224, 226)');
     await expect(style.borderRadius).toBe('12px');
     await expect(style.paddingTop).toBe('18px');
     await expect(style.paddingLeft).toBe('20px');
@@ -101,7 +101,7 @@ export const LegacyStylesheet: Story = {
         within(canvasElement).getByText(/standard white surface/i),
       );
       await expect(style.backgroundColor).toBe('rgb(255, 255, 255)');
-      await expect(style.borderColor).toBe('rgb(227, 224, 217)');
+      await expect(style.borderColor).toBe('rgb(223, 224, 226)');
       await expect(style.borderRadius).toBe('12px');
       await expect(style.paddingTop).toBe('18px');
       await expect(style.paddingLeft).toBe('20px');

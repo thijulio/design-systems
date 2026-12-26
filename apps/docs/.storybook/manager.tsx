@@ -215,6 +215,7 @@ const THEMES: ThemeConfig[] = [
     designSystems: ['Exodus'],
     label: 'Theme',
     items: [
+      { value: 'graphite', title: 'Graphite' },
       { value: 'sage', title: 'Sage' },
       { value: 'clay', title: 'Clay' },
       { value: 'harbor', title: 'Harbor' },

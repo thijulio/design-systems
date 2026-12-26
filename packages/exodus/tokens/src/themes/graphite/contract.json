@@ -1,0 +1,31 @@
+{
+  "ds": {
+    "brand": {
+      "value": "{accent}"
+    },
+    "brand-hover": {
+      "value": "{accent-strong}"
+    },
+    "accent": {
+      "value": "{accent}"
+    },
+    "accent-hover": {
+      "value": "{accent-strong}"
+    },
+    "accent-soft": {
+      "value": "{accent-soft}"
+    },
+    "accent-fg": {
+      "value": "{accent-fg}"
+    },
+    "accent-fg-hover": {
+      "value": "{accent-800}"
+    },
+    "focus": {
+      "value": "{accent}"
+    },
+    "card-hover-border": {
+      "value": "{accent-200}"
+    }
+  }
+}

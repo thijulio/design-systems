@@ -109,7 +109,7 @@ const preview: Preview = {
       description: 'Biome and Exodus light / dark',
       defaultValue: 'light',
     },
-    accent: { description: 'Exodus accent theme', defaultValue: 'sage' },
+    accent: { description: 'Exodus accent theme', defaultValue: 'graphite' },
   },
   decorators: [withBrandTokens],
 };

@@ -91,7 +91,7 @@
       "value": "{accent}"
     },
     "overlay": {
-      "value": "rgba(38, 36, 31, 0.7)"
+      "value": "rgba(35, 36, 39, 0.7)"
     },
     "success": {
       "value": "{success}"

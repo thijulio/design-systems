@@ -38,7 +38,8 @@ check consumer class overrides. This is a targeted compatibility regression
 test with shared styles deliberately loaded last, not a reliance on import order.
 It is not byte-for-byte certification of every historical published artifact.
 Raw shared-component stories also exercise the new contract independently of
-the wrappers, including Biome and Exodus light/dark and Exodus Sage/Clay/Harbor.
+the wrappers, including Biome and Exodus light/dark and Exodus
+Graphite/Sage/Clay/Harbor.
 
 Biome aliases status colors to its own palette rather than borrowing another
 brand's tones. Its shared inverse text uses the raised bone color for the
