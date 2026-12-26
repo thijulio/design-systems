@@ -8,6 +8,8 @@ import { logger } from 'storybook/internal/node-logger';
 import { mergeConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+import { componentDocgen } from './component-docgen.ts';
+
 const WEB_COMPONENTS_REF_URL = 'http://localhost:6007';
 // Covers a cold start of both Storybooks launched together (~30–50s locally).
 const REF_WAIT_MS = 90_000;
@@ -46,13 +48,15 @@ const config: StorybookConfig = {
       },
     };
   },
+  // Built modules carry no types: componentDocgen reads them from the source.
+  typescript: { reactDocgen: false },
   // Components are consumed as BUILT packages (dist/index.js + dist/index.css),
   // resolved via the workspace node_modules symlinks — not remapped to source —
   // so their CSS-Module classes match the bundled stylesheet.
   // react() must be present so JSX in story files is transformed before
   // Storybook's export-order lexer parses them.
   viteFinal: async (viteConfig) =>
-    mergeConfig(viteConfig, { plugins: [react()] }),
+    mergeConfig(viteConfig, { plugins: [react(), componentDocgen()] }),
 };
 
 // Storybook probes each ref ONCE at boot (server-side GET <url>/iframe.html).

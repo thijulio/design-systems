@@ -20,8 +20,9 @@ export async function withLegacyTokens(
   sharedLast.textContent = primitiveStyles;
   try {
     // `--paper` is as recent as dark mode: an older Exodus stylesheet lacks it too.
+    // Minified CSS (a static build) ends a block's last declaration without `;`.
     stylesheet.textContent = original.replace(
-      /--(?:ds-[a-z0-9-]+|paper)\s*:[^;]+;/g,
+      /--(?:ds-[a-z0-9-]+|paper)\s*:[^;}]+;?/g,
       '',
     );
     // The skin must also work when shared property declarations load last.

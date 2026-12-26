@@ -33,3 +33,10 @@ type Story = StoryObj<typeof Card>;
 
 export const Editorial: Story = {};
 export const Expressive: Story = { args: { variant: 'expressive' } };
+// The brand surface turns light in dark mode, so its text has to turn dark.
+// Off the Docs page, where one dark story would restyle every other one.
+export const ExpressiveDark: Story = {
+  ...Expressive,
+  globals: { mode: 'dark' },
+  tags: ['!autodocs'],
+};

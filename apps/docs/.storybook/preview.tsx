@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useInsertionEffect } from 'react';
 import type { Preview, Decorator } from '@storybook/react-vite';
 // Component styles from the built packages — hash-scoped, so loading both brands
 // globally is safe (no :root collision).
@@ -34,7 +34,8 @@ const withBrandTokens: Decorator = (Story, context) => {
   const accent = context.globals.accent as string;
   const storyId = context.id;
 
-  useEffect(() => {
+  // Before the story's own effects and its `play`: both read the brand's styles.
+  useInsertionEffect(() => {
     let el = document.getElementById('brand-tokens') as HTMLStyleElement | null;
     if (!el) {
       el = document.createElement('style');
