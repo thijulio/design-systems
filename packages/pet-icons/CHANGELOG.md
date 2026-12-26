@@ -1,3 +1,15 @@
+## 0.0.4 (2026-12-26)
+
+### 🩹 Fixes
+
+- **pet-icons:** give the siberian husky a friendlier face ([#59](https://github.com/thijulio/design-systems/pull/59))
+
+### ❤️ Thank You
+
+- Claude
+- Claude Opus 5.6
+- Thiago Valença @thijulio
+
 ## 0.0.3 (2026-12-26)
 
 ### 🚀 Features
