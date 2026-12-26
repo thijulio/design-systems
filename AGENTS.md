@@ -292,8 +292,10 @@ release `biome-vue`; their class maps land in `dist/_styles/`. React props becom
 props + same-named slots (`ReactNode` → slot), `onChange` → `v-model`, `forwardRef`
 → the root element (`$el`), `displayName` → `defineOptions({ name })`.
 
-The Biome, Exodus, Faune, primitives and pet-icons packages are published to GitHub
-Packages (`private: false`, `publishConfig`, `files: ["dist"]`); their current
+The Biome, Exodus, Faune, primitives and pet-icons packages publish to the
+public npm registry (`private: false`, `publishConfig`, `files: ["dist"]`, a
+`LICENSE` copy each, since npm packs only the one in the package's own folder).
+They are MIT; css packages are `MIT AND OFL-1.1` for the webfonts. Their current
 versions are the `<pkg>@<version>` git tags. `core` and `fonts` stay private
 and build-only (tokens build with `core`, css packages with `fonts`). Nothing
 publishes on merge: releases are dispatched by hand — see **Release / publish**
@@ -373,7 +375,12 @@ releases are refused unless dispatched from `main`). It runs the full
 format/lint/test/build/typecheck/verify-contract gate, then
 `nx release --skip-publish` (version → changelog → commit → git tag), pushes the
 version commit + tags to `main` with `--atomic`, and only then
-`nx release publish` (GitHub Packages via `GITHUB_TOKEN`). Order matters:
+`nx release publish` (npm trusted publishing: OIDC, no stored token,
+provenance included). `tools/verify-npm-trust.mjs` checks the trust before
+versioning. A new release package needs `node tools/npm-bootstrap.mjs <name>`
+once, run by a maintainer logged in to npm, at most 2 days before its first
+release; renaming `release.yml` breaks the trust of every package. Never put an `_authToken` line in the repo `.npmrc`: npm
+sends it on every install, even where the variable is unset. Order matters:
 registry versions are immutable, so if `main` moved during the run the push is
 rejected **before** anything is published — dispatch again from the new tip.
 Publish skips versions already in the registry, and re-running a run that

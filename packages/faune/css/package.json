@@ -53,9 +53,10 @@
     }
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
-  "license": "UNLICENSED",
+  "license": "MIT AND OFL-1.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/thijulio/design-systems.git",

@@ -52,7 +52,7 @@
       }
     }
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/thijulio/design-systems.git",
