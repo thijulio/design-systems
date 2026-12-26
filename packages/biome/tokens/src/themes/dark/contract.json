@@ -7,7 +7,7 @@
       "value": "{surface.raised}"
     },
     "surface-sunken": {
-      "value": "{surface.page}"
+      "value": "#242D24"
     },
     "text": {
       "value": "{text.strong}"

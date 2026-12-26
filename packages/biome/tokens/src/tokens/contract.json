@@ -2,7 +2,7 @@
   "ds": {
     "surface": { "value": "{surface.page}" },
     "surface-raised": { "value": "{surface.raised}" },
-    "surface-sunken": { "value": "{surface.page}" },
+    "surface-sunken": { "value": "#E6E0CF" },
     "surface-inverse": { "value": "{bm.canopy}" },
     "surface-inverse-raised": { "value": "{bm.understory}" },
     "text": { "value": "{text.strong}" },
