@@ -21,6 +21,17 @@ assert.match(
   /background: var\(--surface-page\)/,
   'base body style missing',
 );
+// Native controls follow data-mode, like the tokens, not the OS setting.
+assert.match(
+  css,
+  /html \{[^}]*color-scheme: light;/,
+  'pages without data-mode are not color-scheme: light',
+);
+assert.match(
+  css,
+  /\[data-mode='dark'\] \{\s*color-scheme: dark;/,
+  'dark mode does not set color-scheme: dark',
+);
 assert.match(css, /@keyframes bm-breath/, 'motion keyframes missing');
 assert.match(css, /:focus-visible/, 'focus ring missing');
 

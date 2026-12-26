@@ -63,6 +63,10 @@ export const Default: Story = {
       'aria-expanded',
       'true',
     );
+    // The checkboxes take the brand's accent, not the browser's blue.
+    await expect(
+      getComputedStyle(canvas.getByLabelText('Wire')).accentColor,
+    ).not.toBe('auto');
   },
 };
 

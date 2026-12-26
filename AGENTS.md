@@ -486,9 +486,12 @@ cross-brand consumer).
   waits up to 90s for 6007, else leaves it out with a warning; if 6007 came up
   later, restart `docs`.
 - **Docs & a11y:** `tags: ['autodocs']` is global, so every meta with a
-  `component` gets a Docs page. Docgen does NOT run on built packages: props
-  tables come from **`argTypes` in each story** (mirror the source JSDoc; an
-  empty `description` is a gap). `@storybook/addon-a11y` adds the Accessibility
+  `component` gets a Docs page. Built modules carry no types, so Storybook's own
+  docgen is off: the `componentDocgen` Vite plugin
+  (`.storybook/component-docgen.ts`) reads the **source JSDoc and types** beside
+  each built module, for the description, props table and controls. Document a
+  prop in the component; a story's `argTypes` only adds or overrides (control
+  type, `children`). Restart Storybook to pick up a changed JSDoc. `@storybook/addon-a11y` adds the Accessibility
   panel; `src/Introduction.mdx` is the landing page.
 - **Interaction tests:** `nx test-storybook docs` runs every story in headless
   chromium via `@storybook/addon-vitest` (`apps/docs/vitest.config.ts`,

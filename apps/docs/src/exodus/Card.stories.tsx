@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
-import { Card } from '@thijulio/exodus-react';
+import { Button, Card } from '@thijulio/exodus-react';
 
 const meta: Meta<typeof Card> = {
   title: 'Exodus/Components/Card',
@@ -93,8 +93,9 @@ export const LegacyStylesheet: Story = {
     const original = stylesheet.textContent;
     try {
       // The previous published token stylesheet has no shared-contract aliases.
+      // Minified CSS ends a block's last declaration without `;`.
       stylesheet.textContent = original.replace(
-        /--(?:ds-[a-z0-9-]+|card-padding-[xy])\s*:[^;]+;/g,
+        /--(?:ds-[a-z0-9-]+|card-padding-[xy])\s*:[^;}]+;?/g,
         '',
       );
       const style = getComputedStyle(
@@ -153,7 +154,11 @@ export const WithHeader: Story = {
     padding: { block: 4, inline: 6 },
     title: 'Litter of May',
     description: 'Four kittens, two reserved',
-    actions: <button type="button">Edit</button>,
+    actions: (
+      <Button variant="secondary" size="sm">
+        Edit
+      </Button>
+    ),
     children: 'Vaccinations are up to date.',
   },
   play: async ({ canvasElement }) => {

@@ -67,6 +67,8 @@
   max-block-size: 14rem;
   overflow-y: auto;
   padding: var(--ds-space-3);
+  /* Inherited: the native checkboxes take the brand color. */
+  accent-color: var(--ds-accent);
 }
 
 .option {

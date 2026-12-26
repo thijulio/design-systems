@@ -14,7 +14,17 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  color-scheme: light dark;
+  /* Native controls, scrollbars and form autofill follow the mode of the
+     element they sit in, as the tokens do, never the visitor's OS setting. */
+  color-scheme: light;
+}
+
+[data-mode='light'] {
+  color-scheme: light;
+}
+
+[data-mode='dark'] {
+  color-scheme: dark;
 }
 
 body {

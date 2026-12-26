@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useInsertionEffect } from 'react';
 import type { Preview, Decorator } from '@storybook/react-vite';
 // Biome-scoped design-sync reference config — component styles from the built
 // biome package (hash-scoped classes match the bundled stylesheet).
@@ -14,7 +14,8 @@ const withBrandTokens: Decorator = (Story, context) => {
   const mode = context.globals.mode as string;
   const accent = context.globals.accent as string;
 
-  useEffect(() => {
+  // Before the story's own effects and its `play`: both read the brand's styles.
+  useInsertionEffect(() => {
     let el = document.getElementById('brand-tokens') as HTMLStyleElement | null;
     if (!el) {
       el = document.createElement('style');
