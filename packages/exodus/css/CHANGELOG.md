@@ -1,3 +1,9 @@
+## 0.1.3 (2026-12-26)
+
+### 🧱 Updated Dependencies
+
+- Updated exodus-tokens to 0.1.3
+
 ## 0.1.2 (2026-12-25)
 
 ### 🚀 Features

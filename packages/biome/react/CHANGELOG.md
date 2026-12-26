@@ -1,3 +1,9 @@
+## 0.0.14 (2026-12-26)
+
+### 🧱 Updated Dependencies
+
+- Updated primitives to 0.1.4
+
 ## 0.0.13 (2026-12-25)
 
 ### 🧱 Updated Dependencies

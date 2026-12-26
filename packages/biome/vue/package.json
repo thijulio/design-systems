@@ -1,6 +1,6 @@
 {
   "name": "@thijulio/biome-vue",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": false,
   "type": "module",
   "files": [
@@ -83,6 +83,6 @@
     "directory": "packages/biome/vue"
   },
   "dependencies": {
-    "@thijulio/biome-css": "^0.0.13"
+    "@thijulio/biome-css": "^0.0.14"
   }
 }
