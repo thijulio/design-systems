@@ -19,6 +19,9 @@ export const caramelo = defineBreed({
     caramel: ['#d99a55', '#b8743a', '#f3d3a2'],
     black: ['#4a4442', '#332e2d', '#a48f7e'],
     white: ['#f6efe2', '#d8b98f', '#fffaf1'],
+    brown: ['#94684a', '#704a32', '#d9b797'],
+    cream: ['#efd6aa', '#d3b078', '#fbeed3'],
+    gray: ['#9aa0a7', '#787f87', '#dcdfe2'],
   },
   draw: (pen, [a, b, c]) => ({
     body: dogBody(pen, b, c),

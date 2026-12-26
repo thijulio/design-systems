@@ -13,6 +13,7 @@ export const dachshund = defineBreed({
     'black-and-tan': ['#40342f', '#2d2420', '#c9854a'],
     red: ['#b3693a', '#8d4c26', '#cf8d58'],
     cream: ['#e9c793', '#cfa467', '#f6e1bb'],
+    chocolate: ['#6f4a38', '#543528', '#c9925e'],
   },
   draw: (pen, [a, b, t]) => ({
     body:

@@ -14,6 +14,7 @@ export const siberianHusky = defineBreed({
     gray: ['#6d7a8c', '#566274'],
     black: ['#3d424c', '#2c3038'],
     copper: ['#b9774d', '#975b37'],
+    white: ['#e9e2d6', '#d8cfc0'],
   },
   draw: (pen, [a, b]) => ({
     body:

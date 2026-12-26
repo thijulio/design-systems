@@ -12,6 +12,8 @@ export const pinscher = defineBreed({
   coats: {
     'black-and-tan': ['#3d3536', '#2b2526', '#c98147'],
     red: ['#b56a3a', '#95502a', '#d99a62'],
+    blue: ['#7e8894', '#626c78', '#d0a070'],
+    chocolate: ['#6f4a38', '#543528', '#c9925e'],
   },
   draw: (pen, [a, b, t]) => ({
     body:

@@ -39,50 +39,50 @@ import { GoldenRetrieverIcon, PawIcon } from '@thijulio/pet-icons';
 
 ## Dogs
 
-| `breed`              | Portuguese           | `coat`                                                                                    |
-| -------------------- | -------------------- | ----------------------------------------------------------------------------------------- |
-| `caramelo`           | Vira-lata caramelo   | `caramel` (Caramelo), `black` (Pretinho), `white` (Branquinho)                            |
-| `golden-retriever`   | Golden retriever     | `golden` (Dourado), `cream` (Creme), `red` (Avermelhado)                                  |
-| `labrador-retriever` | Labrador             | `chocolate` (Chocolate), `yellow` (Amarelo), `black` (Preto)                              |
-| `beagle`             | Beagle               | `tricolor` (Tricolor), `lemon` (Limão)                                                    |
-| `corgi`              | Corgi                | `red` (Ruivo), `tricolor` (Tricolor), `sand` (Areia)                                      |
-| `siberian-husky`     | Husky siberiano      | `gray` (Cinza), `black` (Preto), `copper` (Cobre)                                         |
-| `german-shepherd`    | Pastor alemão        | `black-saddle` (Capa preta), `black` (Preto), `white` (Branco)                            |
-| `border-collie`      | Border collie        | `black` (Preto), `red` (Vermelho), `blue-merle` (Blue merle)                              |
-| `dalmatian`          | Dálmata              | `black` (Preto), `liver` (Fígado)                                                         |
-| `pug`                | Pug                  | `apricot` (Abricó), `black` (Preto)                                                       |
-| `french-bulldog`     | Buldogue francês     | `blue` (Azul), `fawn` (Fulvo), `brindle` (Tigrado)                                        |
-| `poodle`             | Poodle               | `apricot` (Abricó), `white` (Branco), `black` (Preto)                                     |
-| `dachshund`          | Salsicha (dachshund) | `black-and-tan` (Preto e castanho), `red` (Vermelho), `cream` (Creme)                     |
-| `yorkshire-terrier`  | Yorkshire            | `blue-and-tan` (Azul e fogo), `parti` (Parti)                                             |
-| `schnauzer`          | Schnauzer            | `salt-and-pepper` (Sal e pimenta), `black` (Preto)                                        |
-| `shih-tzu`           | Shih tzu             | `gold-and-white` (Dourado e branco), `black-and-white` (Preto e branco), `liver` (Fígado) |
-| `german-spitz`       | Spitz alemão         | `orange` (Laranja), `white` (Branco), `black` (Preto)                                     |
-| `shiba-inu`          | Shiba inu            | `red` (Vermelho), `black-and-tan` (Preto e castanho), `cream` (Creme)                     |
-| `rottweiler`         | Rottweiler           | `classic` (Clássico)                                                                      |
-| `pit-bull`           | Pit bull             | `blue` (Azul), `brown` (Marrom), `black` (Preto)                                          |
-| `pinscher`           | Pinscher             | `black-and-tan` (Preto e castanho), `red` (Vermelho)                                      |
-| `maltese`            | Maltês               | `white` (Branco)                                                                          |
+| `breed`              | Portuguese           | `coat`                                                                                                                            |
+| -------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `caramelo`           | Vira-lata caramelo   | `caramel` (Caramelo), `black` (Pretinho), `white` (Branquinho), `brown` (Marrom), `cream` (Creme), `gray` (Cinza)                 |
+| `golden-retriever`   | Golden retriever     | `golden` (Dourado), `cream` (Creme), `red` (Avermelhado)                                                                          |
+| `labrador-retriever` | Labrador             | `chocolate` (Chocolate), `yellow` (Amarelo), `black` (Preto), `red` (Vermelho)                                                    |
+| `beagle`             | Beagle               | `tricolor` (Tricolor), `lemon` (Limão), `red` (Vermelho)                                                                          |
+| `corgi`              | Corgi                | `red` (Ruivo), `tricolor` (Tricolor), `sand` (Areia)                                                                              |
+| `siberian-husky`     | Husky siberiano      | `gray` (Cinza), `black` (Preto), `copper` (Cobre), `white` (Branco)                                                               |
+| `german-shepherd`    | Pastor alemão        | `black-saddle` (Capa preta), `black` (Preto), `white` (Branco)                                                                    |
+| `border-collie`      | Border collie        | `black` (Preto), `red` (Vermelho), `blue-merle` (Blue merle), `chocolate` (Chocolate)                                             |
+| `dalmatian`          | Dálmata              | `black` (Preto), `liver` (Fígado)                                                                                                 |
+| `pug`                | Pug                  | `apricot` (Abricó), `black` (Preto)                                                                                               |
+| `french-bulldog`     | Buldogue francês     | `blue` (Azul), `fawn` (Fulvo), `brindle` (Tigrado), `black` (Preto), `chocolate` (Chocolate), `cream` (Creme), `white` (Branco)   |
+| `poodle`             | Poodle               | `apricot` (Abricó), `white` (Branco), `black` (Preto), `chocolate` (Chocolate), `cream` (Creme), `gray` (Cinza), `red` (Vermelho) |
+| `dachshund`          | Salsicha (dachshund) | `black-and-tan` (Preto e castanho), `red` (Vermelho), `cream` (Creme), `chocolate` (Chocolate)                                    |
+| `yorkshire-terrier`  | Yorkshire            | `blue-and-tan` (Azul e fogo), `parti` (Parti)                                                                                     |
+| `schnauzer`          | Schnauzer            | `salt-and-pepper` (Sal e pimenta), `black` (Preto), `white` (Branco)                                                              |
+| `shih-tzu`           | Shih tzu             | `gold-and-white` (Dourado e branco), `black-and-white` (Preto e branco), `liver` (Fígado), `gray` (Cinza), `white` (Branco)       |
+| `german-spitz`       | Spitz alemão         | `orange` (Laranja), `white` (Branco), `black` (Preto), `chocolate` (Chocolate), `cream` (Creme), `gray` (Cinza)                   |
+| `shiba-inu`          | Shiba inu            | `red` (Vermelho), `black-and-tan` (Preto e castanho), `cream` (Creme)                                                             |
+| `rottweiler`         | Rottweiler           | `classic` (Clássico)                                                                                                              |
+| `pit-bull`           | Pit bull             | `blue` (Azul), `brown` (Marrom), `black` (Preto), `brindle` (Tigrado), `fawn` (Fulvo), `red` (Vermelho), `white` (Branco)         |
+| `pinscher`           | Pinscher             | `black-and-tan` (Preto e castanho), `red` (Vermelho), `blue` (Azul), `chocolate` (Chocolate)                                      |
+| `maltese`            | Maltês               | `white` (Branco)                                                                                                                  |
 
 ## Cats
 
-| `breed`             | Portuguese        | `coat`                                                  |
-| ------------------- | ----------------- | ------------------------------------------------------- |
-| `tabby`             | Vira-lata rajado  | `orange` (Laranja), `gray` (Cinza), `brown` (Marrom)    |
-| `siamese`           | Siamês            | `seal` (Seal), `blue` (Blue), `lilac` (Lilac)           |
-| `tuxedo`            | Frajola           | `black` (Preto), `gray` (Cinza), `orange` (Laranja)     |
-| `calico`            | Tricolor (calico) | `classic` (Clássica), `dilute` (Diluída)                |
-| `british-shorthair` | British shorthair | `blue` (Azul), `cream` (Creme), `chocolate` (Chocolate) |
-| `persian`           | Persa             | `cream` (Creme), `white` (Branco), `gray` (Cinza)       |
-| `maine-coon`        | Maine coon        | `brown` (Marrom), `silver` (Prata), `red` (Vermelho)    |
-| `bengal`            | Bengal            | `golden` (Dourado), `snow` (Neve), `silver` (Prata)     |
-| `ragdoll`           | Ragdoll           | `blue` (Blue), `seal` (Seal)                            |
-| `sphynx`            | Sphynx            | `pink` (Rosado), `gray` (Cinza), `bicolor` (Bicolor)    |
-| `scottish-fold`     | Scottish fold     | `gray` (Cinza), `cream` (Creme), `white` (Branco)       |
-| `abyssinian`        | Abissínio         | `ruddy` (Ruddy), `blue` (Azul), `fawn` (Fulvo)          |
-| `russian-blue`      | Azul russo        | `blue` (Azul)                                           |
-| `turkish-angora`    | Angorá            | `white` (Branco)                                        |
-| `bombay`            | Bombaim           | `black` (Preto)                                         |
+| `breed`             | Portuguese        | `coat`                                                                                                                                                  |
+| ------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tabby`             | Vira-lata rajado  | `orange` (Laranja), `gray` (Cinza), `brown` (Marrom), `cream` (Creme), `tortie` (Escama de tartaruga)                                                   |
+| `siamese`           | Siamês            | `seal` (Seal), `blue` (Blue), `lilac` (Lilac), `chocolate` (Chocolate), `red` (Vermelho)                                                                |
+| `tuxedo`            | Frajola           | `black` (Preto), `gray` (Cinza), `orange` (Laranja), `chocolate` (Chocolate), `cream` (Creme)                                                           |
+| `calico`            | Tricolor (calico) | `classic` (Clássica), `dilute` (Diluída)                                                                                                                |
+| `british-shorthair` | British shorthair | `blue` (Azul), `cream` (Creme), `chocolate` (Chocolate), `black` (Preto), `red` (Vermelho), `white` (Branco)                                            |
+| `persian`           | Persa             | `cream` (Creme), `white` (Branco), `gray` (Cinza), `black` (Preto), `red` (Vermelho), `chocolate` (Chocolate)                                           |
+| `maine-coon`        | Maine coon        | `brown` (Marrom), `silver` (Prata), `red` (Vermelho), `black` (Preto), `blue` (Azul), `cream` (Creme), `white` (Branco), `tortie` (Escama de tartaruga) |
+| `bengal`            | Bengal            | `golden` (Dourado), `snow` (Neve), `silver` (Prata), `black` (Preto)                                                                                    |
+| `ragdoll`           | Ragdoll           | `blue` (Blue), `seal` (Seal), `chocolate` (Chocolate), `lilac` (Lilac), `red` (Vermelho)                                                                |
+| `sphynx`            | Sphynx            | `pink` (Rosado), `gray` (Cinza), `bicolor` (Bicolor), `black` (Preto)                                                                                   |
+| `scottish-fold`     | Scottish fold     | `gray` (Cinza), `cream` (Creme), `white` (Branco), `black` (Preto), `red` (Vermelho)                                                                    |
+| `abyssinian`        | Abissínio         | `ruddy` (Ruddy), `blue` (Azul), `fawn` (Fulvo)                                                                                                          |
+| `russian-blue`      | Azul russo        | `blue` (Azul)                                                                                                                                           |
+| `turkish-angora`    | Angorá            | `white` (Branco), `black` (Preto), `gray` (Cinza), `red` (Vermelho), `cream` (Creme)                                                                    |
+| `bombay`            | Bombaim           | `black` (Preto)                                                                                                                                         |
 
 ## Glyphs
 

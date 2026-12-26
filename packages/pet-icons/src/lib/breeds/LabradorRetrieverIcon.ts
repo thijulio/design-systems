@@ -13,6 +13,7 @@ export const labradorRetriever = defineBreed({
     chocolate: ['#7d5136', '#5d3a26', '#93664a'],
     yellow: ['#efd29a', '#d6ae69', '#f9e8c6'],
     black: ['#42444c', '#2c2e35', '#565963'],
+    red: ['#c98550', '#a9632f', '#dca377'],
   },
   draw: (pen, [a, b, c]) => ({
     body: dogBody(pen, b, a),

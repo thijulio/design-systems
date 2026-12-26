@@ -14,6 +14,10 @@ export const frenchBulldog = defineBreed({
     blue: ['#8a96a5', '#717d8d'],
     fawn: ['#e2b884', '#c99a62'],
     brindle: ['#4c4340', '#38312f'],
+    black: ['#4b484c', '#353236'],
+    chocolate: ['#8a5e46', '#6a4431'],
+    cream: ['#f4dfba', '#dfc08e'],
+    white: ['#fffaf1', '#e4d9c8'],
   },
   draw: (pen, [a, b]) => ({
     body:

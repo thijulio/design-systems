@@ -21,6 +21,8 @@ export const tabby = defineBreed({
     orange: ['#ee9f60', '#e48d4e', '#c96f35', WHITE],
     gray: ['#a3a8ad', '#8b9197', '#5f666e', '#f6f4ef'],
     brown: ['#b39272', '#987859', '#64492f', '#f5e8d4'],
+    cream: ['#f3dcb8', '#e0bd8a', '#c5975f', '#fff6e6'],
+    tortie: ['#5f493e', '#46362f', '#d08a4c', '#ecd0ac'],
   },
   draw: (pen, [a, b, s, w]) => ({
     body:

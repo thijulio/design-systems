@@ -13,6 +13,9 @@ export const ragdoll = defineBreed({
   coats: {
     blue: ['#f3efea', '#dcd7d3', '#8590a0'],
     seal: ['#f7ecdd', '#e4d3bb', '#6d5143'],
+    chocolate: ['#f8ede0', '#e8d7c2', '#94694f'],
+    lilac: ['#faf0ea', '#ead9d1', '#b59a99'],
+    red: ['#fbf0e2', '#eedabf', '#dc9459'],
   },
   draw: (pen, [a, b, k]) => ({
     body:

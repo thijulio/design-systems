@@ -14,6 +14,10 @@ export const poodle = defineBreed({
     apricot: ['#e7ae7e', '#cd8c59', '#f5cfab'],
     white: ['#fffaf0', '#e9dfcd', '#fffdf8'],
     black: ['#4d4a50', '#38363b', '#625f66'],
+    chocolate: ['#7f563f', '#603d2b', '#98705a'],
+    cream: ['#f7e3c0', '#e0c292', '#fdf1da'],
+    gray: ['#9aa1a9', '#7b838c', '#b5bbc2'],
+    red: ['#c9733f', '#a85a2c', '#dc9468'],
   },
   draw: (pen, [a, b, c]) => ({
     body:

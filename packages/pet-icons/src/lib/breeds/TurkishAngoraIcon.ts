@@ -9,7 +9,13 @@ export const turkishAngora = defineBreed({
   name: 'turkish-angora',
   species: 'cat',
   backdrop: '#a9c9c4',
-  coats: { white: ['#fffdf8', '#e9e1d4'] },
+  coats: {
+    white: ['#fffdf8', '#e9e1d4'],
+    black: ['#4b4a52', '#36353c'],
+    gray: ['#a3abb5', '#848e99'],
+    red: ['#e8a467', '#cf8243'],
+    cream: ['#f4dcb7', '#dcbc8d'],
+  },
   draw: (pen, [a, b]) => ({
     body:
       pen.path('M15 92c0-15 13-24 33-24s33 9 33 24Z', dimWhite(b, 0.88)) +

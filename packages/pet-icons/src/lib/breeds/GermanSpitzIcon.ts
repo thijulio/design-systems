@@ -14,6 +14,9 @@ export const germanSpitz = defineBreed({
     orange: ['#f0a55c', '#d9853c', '#fbdcae'],
     white: ['#fffdf8', '#e7ddcc', '#ffffff'],
     black: ['#46444a', '#323036', '#6a676e'],
+    chocolate: ['#80563f', '#5f3e2c', '#a87c61'],
+    cream: ['#f5dfb9', '#dfc08c', '#fff5e0'],
+    gray: ['#a1a6ac', '#7e848b', '#dcdfe2'],
   },
   draw: (pen, [a, b, c]) => ({
     body:
