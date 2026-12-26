@@ -39,8 +39,8 @@ on:
         type: boolean
         default: true
 
-# contents: commit version bumps + changelogs and push tags. id-token: sign the
-# npm provenance statement (publishing itself authenticates with NPM_TOKEN).
+# contents: commit version bumps + changelogs and push tags. id-token:
+# authenticate to npm (trusted publishing) and sign the provenance statement.
 permissions:
   contents: write
   id-token: write
@@ -108,24 +108,19 @@ jobs:
 
       - run: npm ci
 
-      # The version commit and tags are pushed before publishing, so a missing or
-      # expired token must stop the job here, not after main already moved. The
-      # npmrc holds only a reference to the variable, and only the steps that set
-      # NPM_CONFIG_USERCONFIG read it: in the repo .npmrc, npm would send the
-      # token line on every install.
-      - name: Check npm authentication
+      # Publishing has no stored token: npm trusts this workflow file for each
+      # package (tools/npm-bootstrap.mjs). The version commit and tags are pushed
+      # before publishing, so a missing trust must stop the job here.
+      - name: Check npm trusted publishing
         env:
           DRY_RUN: ${{ inputs.dry_run }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/publish.npmrc
         run: |
-          echo '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
-          if npm whoami --registry=https://registry.npmjs.org/; then
+          if node tools/verify-npm-trust.mjs; then
             exit 0
           elif [[ "$DRY_RUN" == true ]]; then
-            echo "::warning::NPM_TOKEN is missing or invalid. A real release would stop here."
+            echo "::warning::npm does not trust this workflow for every package. A real release would stop here."
           else
-            echo "::error::NPM_TOKEN is missing or invalid. Nothing was versioned or published."
+            echo "::error::npm does not trust this workflow for every package. Nothing was versioned or published."
             exit 1
           fi
 
@@ -212,16 +207,11 @@ jobs:
         env:
           DRY_RUN: ${{ inputs.dry_run }}
           RELEASE_PROJECTS: ${{ inputs.projects }}
-          # Written by "Check npm authentication".
-          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/publish.npmrc
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          # Links each version on npmjs.com to this commit and workflow run.
-          NPM_CONFIG_PROVENANCE: 'true'
 
       # What the registry holds for each package's current version: `integrity`
       # and `tarball` are the two values a consumer's lockfile records. Read
-      # without a token, as a consumer would. After a dry run these are the versions already published, and a package previewing its
-      # first release has none.
+      # without a token, as a consumer would. After a dry run these are the versions
+      # already published, and a package previewing its first release has none.
       - name: Print registry metadata
         env:
           DRY_RUN: ${{ inputs.dry_run }}

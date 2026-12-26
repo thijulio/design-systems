@@ -375,8 +375,11 @@ releases are refused unless dispatched from `main`). It runs the full
 format/lint/test/build/typecheck/verify-contract gate, then
 `nx release --skip-publish` (version → changelog → commit → git tag), pushes the
 version commit + tags to `main` with `--atomic`, and only then
-`nx release publish` (npm, with provenance, via the `NPM_TOKEN` secret, checked
-before versioning). Never put an `_authToken` line in the repo `.npmrc`: npm
+`nx release publish` (npm trusted publishing: OIDC, no stored token,
+provenance included). `tools/verify-npm-trust.mjs` checks the trust before
+versioning. A new release package needs `node tools/npm-bootstrap.mjs <name>`
+once, run by a maintainer logged in to npm, at most 2 days before its first
+release; renaming `release.yml` breaks the trust of every package. Never put an `_authToken` line in the repo `.npmrc`: npm
 sends it on every install, even where the variable is unset. Order matters:
 registry versions are immutable, so if `main` moved during the run the push is
 rejected **before** anything is published — dispatch again from the new tip.

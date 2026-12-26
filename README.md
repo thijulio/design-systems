@@ -75,8 +75,8 @@ gh workflow run release.yml -f version=0.1.0 -f projects=primitives,exodus-react
 ```
 
 An empty `version` derives the bumps from Conventional Commits; an empty
-`projects` releases every package. Real releases need the
-`NPM_TOKEN` repository secret. `core` and `docs` stay private. See AGENTS.md for the gate
+`projects` releases every package. npm trusts
+`release.yml` to publish, so there is no token to store. `core` and `docs` stay private. See AGENTS.md for the gate
 the workflow runs and its ordering guarantees.
 
 ## Common tasks
