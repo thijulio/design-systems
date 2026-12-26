@@ -212,6 +212,8 @@ jobs:
       # and `tarball` are the two values a consumer's lockfile records. Read
       # without a token, as a consumer would. After a dry run these are the versions
       # already published, and a package previewing its first release has none.
+      # npm serves a new version only minutes after accepting it, so a real release
+      # waits, 10 minutes at most for all packages together.
       - name: Print registry metadata
         env:
           DRY_RUN: ${{ inputs.dry_run }}
@@ -225,8 +227,14 @@ jobs:
               exit 1
             fi
             echo "$spec"
-            if ! npm view "$spec" dist --json; then
-              [[ "$DRY_RUN" == true ]] || exit 1
-              echo "::notice::${spec} is not in the registry yet."
-            fi
+            until npm view "$spec" dist --json 2>/dev/null; do
+              if [[ "$DRY_RUN" == true ]]; then
+                echo "::notice::${spec} is not in the registry yet."
+                break
+              elif ((SECONDS > 600)); then
+                echo "::error::npm accepted ${spec} but does not serve it after 10 minutes. Check it on npmjs.com before releasing again."
+                exit 1
+              fi
+              sleep 15
+            done
           done

@@ -1,3 +1,16 @@
+## 0.1.2 (2026-12-26)
+
+### 🚀 Features
+
+- **primitives:** add mediacard and its skeleton ([c6fce6b](https://github.com/thijulio/design-systems/commit/c6fce6b))
+- **primitives:** add statement and hero text sizes and motion tokens ([8828fa6](https://github.com/thijulio/design-systems/commit/8828fa6))
+- refine status colours, heading leading and card tones across brands ([ab22c6c](https://github.com/thijulio/design-systems/commit/ab22c6c))
+
+### ❤️ Thank You
+
+- Claude
+- Claude Opus 5.6
+
 ## 0.1.1 (2026-10-19)
 
 ### 🚀 Features

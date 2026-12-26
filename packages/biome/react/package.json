@@ -1,6 +1,6 @@
 {
   "name": "@thijulio/biome-react",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "private": false,
   "type": "module",
   "files": [
@@ -78,6 +78,6 @@
     "directory": "packages/biome/react"
   },
   "dependencies": {
-    "@thijulio/primitives": "^0.1.3"
+    "@thijulio/primitives": "^0.1.4"
   }
 }
