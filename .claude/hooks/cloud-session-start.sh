@@ -22,7 +22,7 @@
 # nodejs.org are NOT among the default package-manager domains; the environment uses "Limited"
 # network access with "Allow package managers" on and those three hosts added. No registry
 # token is needed to install: every lockfile entry resolves from registry.npmjs.org.
-# NODE_AUTH_TOKEN (.npmrc, npm.pkg.github.com) is only for publishing.
+# The publish token exists only in release.yml.
 #
 # Stdout is added to Claude's context, so it stays a few lines; tool output goes to a log.
 # Failures are reported (with the log path) rather than aborting the session.

@@ -1,6 +1,6 @@
 name: Release
 
-# Publish the @thijulio packages to GitHub Packages, on demand only. Runs
+# Publish the @thijulio packages to the public npm registry, on demand only. Runs
 # `nx release`: version → changelog → git tag → push to main → publish the
 # built dist. Publishing comes last so the registry never holds a version
 # whose commit/tags didn't reach main. A run with no releasable commits is a
@@ -39,10 +39,10 @@ on:
         type: boolean
         default: true
 
-# commit version bumps + changelogs and push tags; publish to GitHub Packages.
+# contents: commit version bumps + changelogs and push tags. id-token: sign the
+# npm provenance statement (publishing itself authenticates with NPM_TOKEN).
 permissions:
   contents: write
-  packages: write
   id-token: write
 
 concurrency:
@@ -107,6 +107,27 @@ jobs:
           cache: 'npm'
 
       - run: npm ci
+
+      # The version commit and tags are pushed before publishing, so a missing or
+      # expired token must stop the job here, not after main already moved. The
+      # npmrc holds only a reference to the variable, and only the steps that set
+      # NPM_CONFIG_USERCONFIG read it: in the repo .npmrc, npm would send the
+      # token line on every install.
+      - name: Check npm authentication
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/publish.npmrc
+        run: |
+          echo '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
+          if npm whoami --registry=https://registry.npmjs.org/; then
+            exit 0
+          elif [[ "$DRY_RUN" == true ]]; then
+            echo "::warning::NPM_TOKEN is missing or invalid. A real release would stop here."
+          else
+            echo "::error::NPM_TOKEN is missing or invalid. Nothing was versioned or published."
+            exit 1
+          fi
 
       # Release gate (DS-2): registry versions are immutable, and a dispatch
       # can target a commit CI never finished on, so it cannot rely on CI having
@@ -191,21 +212,20 @@ jobs:
         env:
           DRY_RUN: ${{ inputs.dry_run }}
           RELEASE_PROJECTS: ${{ inputs.projects }}
-          # Repo .npmrc reads _authToken=${NODE_AUTH_TOKEN}; GITHUB_TOKEN carries
-          # packages:write for this repo's GitHub Packages registry.
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Written by "Check npm authentication".
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/publish.npmrc
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Links each version on npmjs.com to this commit and workflow run.
+          NPM_CONFIG_PROVENANCE: 'true'
 
       # What the registry holds for each package's current version: `integrity`
-      # and `tarball` are the two values a consumer's lockfile records, and
-      # reading them otherwise needs a read:packages token. After a dry run
-      # these are the versions already published, and a package previewing its
+      # and `tarball` are the two values a consumer's lockfile records. Read
+      # without a token, as a consumer would. After a dry run these are the versions already published, and a package previewing its
       # first release has none.
       - name: Print registry metadata
         env:
           DRY_RUN: ${{ inputs.dry_run }}
           PROJECTS: ${{ steps.publish.outputs.projects }}
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           for project in ${PROJECTS//,/ }; do
             spec=$(git ls-files 'packages/**/package.json' |
