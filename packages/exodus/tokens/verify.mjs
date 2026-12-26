@@ -7,34 +7,36 @@ const dist = join(import.meta.dirname, 'dist');
 const css = await readFile(join(dist, 'tokens.css'), 'utf-8');
 const dts = await readFile(join(dist, 'tokens.d.ts'), 'utf-8');
 
-// Base :root: Sage accent default + theme-independent neutrals/semantics/tones.
+// Base :root: Graphite accent default + theme-independent neutrals/semantics/tones.
 assert.match(css, /:root \{/, 'missing :root block');
 assert.match(
   css,
-  /--accent-600: #3d6344;/,
-  'sage accent default missing/altered',
+  /:root \{[^}]*--accent-600: #24262a;/,
+  'graphite accent default missing/altered',
 );
 assert.match(
   css,
   /--accent: var\(--accent-600\);/,
   'accent alias not a reference',
 );
-assert.match(css, /--n-900: #26241f;/, 'neutral token altered');
+assert.match(css, /--n-900: #232427;/, 'neutral token altered');
 assert.match(css, /--success: #3f8f5b;/, 'semantic token altered');
 assert.match(css, /--tone-teal-dot: #2f8a85;/, 'status tone missing');
 
 // Focus is the solid accent (≥ 5.8:1), re-declared per theme so a themed
-// subtree does not inherit :root's computed sage value.
+// subtree does not inherit :root's computed graphite value.
 assert.equal(
   css.match(/--ds-focus: var\(--accent\);/g)?.length,
-  9,
+  11,
   'ds-focus is not the solid accent in :root and every mode and theme',
 );
 
-// Three accent theme overlays, each reskinning only the accent ramp.
+// Four accent theme overlays, each reskinning only the accent ramp.
+assert.match(css, /\[data-theme="graphite"\] \{/, 'graphite overlay missing');
 assert.match(css, /\[data-theme="sage"\] \{/, 'sage overlay missing');
 assert.match(css, /\[data-theme="clay"\] \{/, 'clay overlay missing');
 assert.match(css, /\[data-theme="harbor"\] \{/, 'harbor overlay missing');
+assert.match(css, /--accent-600: #3d6344;/, 'sage accent value missing');
 assert.match(css, /--accent-600: #a44a2b;/, 'clay accent value missing');
 assert.match(css, /--accent-600: #2a5688;/, 'harbor accent value missing');
 
@@ -49,7 +51,7 @@ const nativeThemes = await readFile(join(dist, 'native/themes.js'), 'utf-8');
 assert.match(nativeTokens, /export const tokens = \{/, 'native tokens missing');
 assert.match(
   nativeTokens,
-  /"accent-50": "#F2F7F2"/,
+  /"accent-50": "#F5F5F6"/,
   'native accent-50 missing',
 );
 assert.match(nativeTokens, /"caption": 12/, 'rem not converted to px');
@@ -61,7 +63,7 @@ assert.match(
 );
 assert.match(
   nativeThemes,
-  /themes = \{ "light": theme0, "dark": theme1, "sage": theme2, "clay": theme3, "harbor": theme4, "dark-sage": theme5, "dark-clay": theme6, "dark-harbor": theme7 \}/,
+  /themes = \{ "light": theme0, "dark": theme1, "graphite": theme2, "sage": theme3, "clay": theme4, "harbor": theme5, "dark-graphite": theme6, "dark-sage": theme7, "dark-clay": theme8, "dark-harbor": theme9 \}/,
   'native themes barrel missing',
 );
 
@@ -77,7 +79,7 @@ assert.match(
 );
 assert.match(
   dartTokens,
-  /static const Color accent600 = Color\(0xFF3D6344\);/,
+  /static const Color accent600 = Color\(0xFF24262A\);/,
   'dart accent-600 missing',
 );
 assert.match(
@@ -187,7 +189,7 @@ assert.deepEqual(
     name: '--accent',
     path: ['accent'],
     source: 'color.json',
-    value: '#3d6344',
+    value: '#24262a',
     references: ['--accent-600'],
     kind: 'color',
     native: { accessor: 'tokens.accent' },
@@ -209,10 +211,11 @@ assert.deepEqual(
   [
     ['light', '[data-mode="light"]'],
     ['dark', '[data-mode="dark"]'],
+    ['graphite', '[data-theme="graphite"]'],
     ['sage', '[data-theme="sage"]'],
     ['clay', '[data-theme="clay"]'],
     ['harbor', '[data-theme="harbor"]'],
-    ...['sage', 'clay', 'harbor'].map((name) => [
+    ...['graphite', 'sage', 'clay', 'harbor'].map((name) => [
       `dark-${name}`,
       `[data-mode="dark"][data-theme="${name}"], [data-mode="dark"] [data-theme="${name}"]:not([data-mode="light"])`,
     ]),
@@ -277,6 +280,38 @@ const SURFACES = ['--ds-surface', '--ds-surface-raised', '--ds-surface-sunken'];
 const on = (backgrounds, foregrounds, minimum) =>
   backgrounds.flatMap((bg) => foregrounds.map((fg) => [fg, bg, minimum]));
 const TONES = ['neutral', 'amber', 'blue', 'green', 'teal', 'violet', 'red'];
+// Backgrounds of a page's sections: the light ones carry --section-on, the
+// deep ones --section-on-deep.
+const LIGHT_SECTIONS = [
+  'neutral',
+  'cream',
+  'sand',
+  'sky',
+  'sage',
+  'rose',
+  'lilac',
+  'honey',
+  'straw',
+  'coral',
+  'stone',
+];
+const DEEP_SECTIONS = [
+  'navy',
+  'forest',
+  'berry',
+  'russet',
+  'bark',
+  'umber',
+  'slate',
+  'night',
+];
+assert.deepEqual(
+  listed(manifest.tokens).filter((name) => name.startsWith('--section-')),
+  ['on', 'on-deep', ...LIGHT_SECTIONS, ...DEEP_SECTIONS]
+    .map((name) => `--section-${name}`)
+    .sort(),
+  'a section color has no contrast check',
+);
 const PAIRS = [
   ...on(
     SURFACES,
@@ -304,12 +339,14 @@ const PAIRS = [
     `--ds-${name}-soft`,
     4.5,
   ]),
+  ...LIGHT_SECTIONS.map((name) => ['--section-on', `--section-${name}`, 7]),
+  ...DEEP_SECTIONS.map((name) => ['--section-on-deep', `--section-${name}`, 7]),
   ...TONES.map((name) => [`--tone-${name}-fg`, `--tone-${name}-soft`, 4.5]),
 ];
 
 const failures = [];
 for (const mode of ['light', 'dark']) {
-  for (const accent of ['sage', 'clay', 'harbor']) {
+  for (const accent of ['graphite', 'sage', 'clay', 'harbor']) {
     // In cascade order, as an element with both attributes resolves them.
     const overlays = [
       mode,

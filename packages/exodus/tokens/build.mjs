@@ -21,17 +21,19 @@ await buildBrandTokens({
   displayName: 'Exodus',
   // Light is the :root default. Its overlay reads the same files, so a light
   // subtree (a preview of the public site) can sit inside a dark page.
-  // Sage is the default accent of both modes; clay and harbor reskin it.
+  // Graphite is the default accent of both modes; sage, clay and harbor reskin it.
   themes: [
     {
       selector: '[data-mode="light"]',
       source: join(here, 'src/tokens/light'),
     },
     { selector: '[data-mode="dark"]', source: join(here, 'src/themes/dark') },
+    accent('graphite'),
     accent('sage'),
     accent('clay'),
     accent('harbor'),
-    darkAccent('sage', 'dark/dark-sage'),
+    darkAccent('graphite', 'dark/dark-graphite'),
+    darkAccent('sage', 'dark-sage'),
     darkAccent('clay', 'dark-clay'),
     darkAccent('harbor', 'dark-harbor'),
   ],

@@ -21,9 +21,10 @@ private npm packages under the `@thijulio` scope.
   `[data-mode="dark"]`.
 - **Exodus** (`packages/exodus/*`, tag `scope:exodus`) — the professional / work
   system consumed by the Pet Management Platform (PMP) and future client work.
-  Product-grade: Hanken Grotesk, warm-stone neutrals, fixed status tones, and
-  three swappable accent themes (Sage default / Clay / Harbor) via `[data-theme]`,
-  each in light and dark via `[data-mode="dark"]`.
+  Product-grade: Hanken Grotesk, near-colourless paper-grey neutrals, fixed
+  status tones and section colours, and four swappable accent themes (Graphite
+  default / Sage / Clay / Harbor) via `[data-theme]`, each in light and dark via
+  `[data-mode="dark"]`.
 - **Faune** (`packages/faune/*`, tag `scope:faune`) — the warm, founder-led
   cat-sitting brand (Maison Féline). Editorial serif (Newsreader) + Inter, deep
   teal ink, coral accent, generous rounded radii. Light-first (no theme overlays

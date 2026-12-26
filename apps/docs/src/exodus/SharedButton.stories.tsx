@@ -39,6 +39,18 @@ export default meta;
 
 type Story = StoryObj<typeof Button>;
 
+export const Graphite: Story = {
+  globals: { accent: 'graphite' },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', {
+      name: 'Save changes',
+    });
+    await waitFor(() =>
+      expect(getComputedStyle(button).backgroundColor).toBe('rgb(36, 38, 42)'),
+    );
+  },
+};
+
 export const Sage: Story = {
   globals: { accent: 'sage' },
   args: { onClick: fn() },

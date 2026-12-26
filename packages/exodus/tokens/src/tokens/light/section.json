@@ -1,0 +1,67 @@
+{
+  "section": {
+    "neutral": {
+      "value": "#ebedef"
+    },
+    "cream": {
+      "value": "#f5f7f9"
+    },
+    "sand": {
+      "value": "#edeef1"
+    },
+    "sky": {
+      "value": "#cae2f3"
+    },
+    "sage": {
+      "value": "#d5ecd9"
+    },
+    "rose": {
+      "value": "#f4dadd"
+    },
+    "lilac": {
+      "value": "#e5ddf4"
+    },
+    "honey": {
+      "value": "#e9dc9b"
+    },
+    "straw": {
+      "value": "#e2e4c6"
+    },
+    "coral": {
+      "value": "#efc8c6"
+    },
+    "stone": {
+      "value": "#dad8c9"
+    },
+    "navy": {
+      "value": "#264572"
+    },
+    "forest": {
+      "value": "#254e3e"
+    },
+    "berry": {
+      "value": "#64324b"
+    },
+    "russet": {
+      "value": "#6a353a"
+    },
+    "bark": {
+      "value": "#493a2d"
+    },
+    "umber": {
+      "value": "#372b26"
+    },
+    "slate": {
+      "value": "#2a3c4f"
+    },
+    "night": {
+      "value": "{n.900}"
+    },
+    "on": {
+      "value": "{n.900}"
+    },
+    "on-deep": {
+      "value": "#ffffff"
+    }
+  }
+}

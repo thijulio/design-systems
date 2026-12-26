@@ -69,7 +69,7 @@ async function checkSkin(canvasElement: HTMLElement) {
   await expect(textarea.padding).toBe('10px 12px');
   await expect(
     getComputedStyle(canvas.getByTestId('neutral-badge')).backgroundColor,
-  ).toBe('rgb(227, 224, 217)');
+  ).toBe('rgb(223, 224, 226)');
   const avatar = getComputedStyle(canvas.getByTestId('teal-avatar'));
   await expect(avatar.width).toBe('40px');
   await expect(avatar.fontSize).toBe('15.2px');
@@ -96,6 +96,10 @@ const legacyCheck = ({
   id: string;
 }) => withLegacyTokens({ id }, () => checkSkin(canvasElement));
 
+export const Graphite: Story = {
+  globals: { accent: 'graphite' },
+  play: legacyCheck,
+};
 export const Sage: Story = { globals: { accent: 'sage' }, play: legacyCheck };
 export const Clay: Story = { globals: { accent: 'clay' }, play: legacyCheck };
 export const Harbor: Story = {
