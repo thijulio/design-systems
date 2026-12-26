@@ -12,6 +12,7 @@ export const abyssinian = defineBreed({
   coats: {
     ruddy: ['#cf8a54', '#ab663a', '#5b3320', '#f4d3ab'],
     blue: ['#a9b0bb', '#858e9c', '#4e5767', '#e9dfd6'],
+    cinnamon: ['#c9713f', '#a85629', '#6d3216', '#f8d3ac'],
     fawn: ['#e6c19c', '#cba077', '#8c6243', '#fbeedd'],
   },
   draw: (pen, [a, b, s, w]) => ({
