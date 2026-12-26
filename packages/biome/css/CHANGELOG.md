@@ -1,3 +1,18 @@
+## 0.0.15 (2026-12-26)
+
+### 🩹 Fixes
+
+- **biome:** repair dark cards, sunken surfaces and native controls ([c7f6e55](https://github.com/thijulio/design-systems/commit/c7f6e55))
+
+### 🧱 Updated Dependencies
+
+- Updated biome-tokens to 0.1.3
+
+### ❤️ Thank You
+
+- Claude
+- Claude Opus 5.6
+
 ## 0.0.14 (2026-12-26)
 
 ### 🚀 Features

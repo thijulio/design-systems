@@ -1,3 +1,14 @@
+## 0.1.5 (2026-12-26)
+
+### 🩹 Fixes
+
+- **primitives:** use the brand accent in multiselect checkboxes ([7cfd7b7](https://github.com/thijulio/design-systems/commit/7cfd7b7))
+
+### ❤️ Thank You
+
+- Claude
+- Claude Opus 5.6
+
 ## 0.1.4 (2026-12-26)
 
 This was a version bump only for primitives to align it with other projects, there were no code changes.
