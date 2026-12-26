@@ -6,7 +6,8 @@
     "moduleResolution": "bundler",
     "jsx": "preserve",
     "lib": ["es2022", "dom"],
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "rewriteRelativeImportExtensions": true
   },
   "exclude": [
     "src/**/*.spec.ts",

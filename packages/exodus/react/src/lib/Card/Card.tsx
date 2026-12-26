@@ -28,6 +28,10 @@ export interface CardProps extends PrimitiveCardProps {
   pad?: boolean;
 }
 
+/**
+ * Card — the shared Card in the Exodus skin, plus the `pad` shorthand for the
+ * default padding.
+ */
 export const Card = forwardRef<HTMLElement, CardProps>(function Card(
   { className, ...props },
   ref,

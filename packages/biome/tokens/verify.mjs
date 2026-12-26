@@ -313,7 +313,7 @@ for (const theme of [undefined, ...manifest.themes]) {
   }
 }
 
-// --- Status colors: text passes AA on its tint and on both surfaces ---
+// --- Status colors: text passes AA on its tint and on every surface ---
 for (const theme of [undefined, ...manifest.themes]) {
   const mode = theme?.name ?? 'light';
   for (const status of ['success', 'warning', 'danger', 'info']) {
@@ -323,6 +323,7 @@ for (const theme of [undefined, ...manifest.themes]) {
       `--ds-${status}-soft`,
       '--ds-surface',
       '--ds-surface-raised',
+      '--ds-surface-sunken',
     ]) {
       const ratio = contrast(fg, rgba(valueIn(bg, theme)));
       assert.ok(
@@ -333,7 +334,21 @@ for (const theme of [undefined, ...manifest.themes]) {
   }
 }
 
-// Secondary text steps stay distinct and readable on the page and on cards.
+// Tracks, chips and code sit on --ds-surface-sunken: it has to differ from both
+// surfaces it is placed on, or they disappear.
+for (const theme of [undefined, ...manifest.themes]) {
+  const mode = theme?.name ?? 'light';
+  const sunken = rgba(valueIn('--ds-surface-sunken', theme));
+  for (const surface of ['--ds-surface', '--ds-surface-raised']) {
+    const ratio = contrast(sunken, rgba(valueIn(surface, theme)));
+    assert.ok(
+      ratio >= 1.08,
+      `${mode} --ds-surface-sunken is ${ratio.toFixed(2)}:1 on ${surface} (needs 1.08)`,
+    );
+  }
+}
+
+// Secondary text steps stay distinct and readable on every surface.
 for (const theme of [undefined, ...manifest.themes]) {
   const mode = theme?.name ?? 'light';
   const steps = ['secondary', 'soft', 'muted'].map((s) => `--ds-text-${s}`);
@@ -343,7 +358,11 @@ for (const theme of [undefined, ...manifest.themes]) {
     `${mode} secondary text steps share a color`,
   );
   for (const name of steps.slice(1)) {
-    for (const bg of ['--ds-surface', '--ds-surface-raised']) {
+    for (const bg of [
+      '--ds-surface',
+      '--ds-surface-raised',
+      '--ds-surface-sunken',
+    ]) {
       const ratio = contrast(
         rgba(valueIn(name, theme)),
         rgba(valueIn(bg, theme)),
