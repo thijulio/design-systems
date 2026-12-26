@@ -1,3 +1,18 @@
+## 0.1.4 (2026-12-26)
+
+### 🚀 Features
+
+- **exodus:** make graphite and paper grey the default look ([#3275](https://github.com/thijulio/design-systems/issues/3275))
+
+### 🧱 Updated Dependencies
+
+- Updated exodus-tokens to 0.1.4
+
+### ❤️ Thank You
+
+- Claude
+- Claude Opus 5.6
+
 ## 0.1.3 (2026-12-26)
 
 ### 🧱 Updated Dependencies
