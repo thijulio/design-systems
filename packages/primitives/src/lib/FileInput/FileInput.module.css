@@ -22,14 +22,15 @@
 
 /* The real input sits transparently on top of the choose button: it stays
    focusable, in the accessibility tree, and is the element a pointer (or a
-   test runner's click at its centre) actually hits. `contain: size` keeps its
-   own intrinsic width out of the cell, so the button alone sizes it. */
+   test runner's click at its centre) actually hits. Chromium gives a file input a
+   width of its own even under `contain: size`, and a percentage width lets it
+   into the cell: starting from 0 keeps it out, so the button alone sizes it. */
 .native {
   grid-area: 1 / 1;
   z-index: 1;
-  inline-size: 100%;
+  inline-size: 0;
+  min-inline-size: 100%;
   block-size: 100%;
-  min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;

@@ -55,3 +55,23 @@ export const KeyboardFocus: Story = {
     await expect(inputBox.height).toBe(buttonBox.height);
   },
 };
+
+// On a phone the button is only as wide as its text, so the status keeps the
+// rest of the row. Chromium gives a file input a width of its own.
+export const Narrow: Story = {
+  render: (args) => (
+    <div style={{ inlineSize: '16rem' }}>
+      <FileInput {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByLabelText('Pet photo');
+    const button = within(canvasElement).getByText('Choose file');
+    const width = () => button.getBoundingClientRect().width;
+    const withInput = width();
+    input.style.display = 'none';
+    const alone = width();
+    input.style.display = '';
+    await expect(withInput).toBeCloseTo(alone, 1);
+  },
+};

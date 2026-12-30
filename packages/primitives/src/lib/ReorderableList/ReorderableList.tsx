@@ -123,7 +123,7 @@ function ReorderableListInner<T>(
                     `aria-disabled`, and refuses the press. */}
                 <IconButton
                   label={moveUpLabel(item, index)}
-                  icon={<Icon name="chevron-up" size={16} />}
+                  icon={<Icon name="arrow-up" size={16} />}
                   size={buttonSize}
                   variant={buttonVariant}
                   aria-disabled={index === 0}
@@ -132,7 +132,7 @@ function ReorderableListInner<T>(
                 />
                 <IconButton
                   label={moveDownLabel(item, index)}
-                  icon={<Icon name="chevron-down" size={16} />}
+                  icon={<Icon name="arrow-down" size={16} />}
                   size={buttonSize}
                   variant={buttonVariant}
                   aria-disabled={index === total - 1}

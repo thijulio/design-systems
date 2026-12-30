@@ -148,6 +148,23 @@ export const Default: Story = {
   },
 };
 
+// The row clips what leaves it, so the action needs room for its focus ring
+// (2px wide, 2px away) on every side but the one towards the items.
+export const ActionFocusRing: Story = {
+  render: () => <ConferenceNav />,
+  play: async ({ canvasElement }) => {
+    const nav = within(canvasElement).getByRole('navigation');
+    const action = within(nav).getByRole('link', { name: 'Register' });
+    const row = within(nav).getByRole('list').parentElement as HTMLElement;
+    row.scrollLeft = row.scrollWidth;
+    const box = action.getBoundingClientRect();
+    const clip = row.getBoundingClientRect();
+    await expect(box.top - clip.top).toBeGreaterThanOrEqual(4);
+    await expect(clip.bottom - box.bottom).toBeGreaterThanOrEqual(4);
+    await expect(clip.right - box.right).toBeGreaterThanOrEqual(4);
+  },
+};
+
 // Held at the top of the page while it scrolls. From lg the name joins in.
 export const Sticky: Story = {
   render: () => (

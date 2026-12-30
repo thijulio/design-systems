@@ -41,6 +41,10 @@
   align-items: center;
   gap: var(--ds-space-1);
   min-width: 0;
+  /* It clips what leaves it: room around the action for its focus ring, taken
+     back by the margin so nothing moves. */
+  margin: calc(-1 * var(--ds-space-1));
+  padding: var(--ds-space-1);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -154,8 +158,10 @@
   .action {
     position: sticky;
     inset-inline-end: 0;
-    margin-inline-start: auto;
-    padding-inline-start: var(--ds-space-3);
+    margin-inline: auto calc(-1 * var(--ds-space-1));
+    padding-block: var(--ds-space-1);
+    padding-inline: var(--ds-space-3) var(--ds-space-1);
+    margin-block: calc(-1 * var(--ds-space-1));
     background: var(--ds-section-nav-bg);
   }
 }

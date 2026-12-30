@@ -47,7 +47,8 @@ a {
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-a:hover {
+/* No more weight than `a`, so a class that colours a link keeps it on hover. */
+a:where(:hover) {
   color: var(--brand-hover);
 }
 
