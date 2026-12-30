@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 import { Link, Stack, Text } from '@thijulio/primitives';
+import { hoverInBrowserTest } from '../_test/hover';
 
 const meta: Meta<typeof Link> = {
   title: 'Components/Link',
@@ -79,6 +80,17 @@ export const Tones: Story = {
       </Link>
     </Stack>
   ),
+  // The brand's `a:hover` colour is for bare links: it must not outweigh a class.
+  play: async ({ canvasElement }) => {
+    const link = within(canvasElement).getByRole('link', {
+      name: 'Inherits the surrounding colour',
+    });
+    const atRest = getComputedStyle(link).color;
+    if (!(await hoverInBrowserTest(link))) return;
+    await expect(link.matches(':hover')).toBe(true);
+    await Promise.all(link.getAnimations().map(({ finished }) => finished));
+    await expect(getComputedStyle(link).color).toBe(atRest);
+  },
 };
 
 // `asChild` styles a router link; a plain anchor stands in for one here.

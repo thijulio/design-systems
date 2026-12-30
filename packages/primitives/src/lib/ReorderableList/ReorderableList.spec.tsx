@@ -46,6 +46,18 @@ const names = () =>
   screen.getAllByRole('listitem').map((item) => item.textContent?.trim() ?? '');
 
 describe('ReorderableList', () => {
+  // A row may hold a Disclosure, whose chevron would look the same.
+  it('draws the move controls as arrows, not chevrons', () => {
+    render(<Demo />);
+    const drawingOf = (testId: string) =>
+      screen
+        .getByTestId(testId)
+        .querySelector('[data-icon]')
+        ?.getAttribute('data-icon');
+    expect(drawingOf('pet-b-up')).toBe('arrow-up');
+    expect(drawingOf('pet-b-down')).toBe('arrow-down');
+  });
+
   it('renders an ol of li with labelled move controls', () => {
     render(<Demo data-testid="pets" />);
     const list = screen.getByRole('list');
