@@ -1,3 +1,15 @@
+## 0.1.7 (2026-12-30)
+
+### 🩹 Fixes
+
+- **primitives:** fit tabs, alerts and the file button on a 320px phone ([#61](https://github.com/thijulio/design-systems/pull/61))
+
+### ❤️ Thank You
+
+- Claude
+- Claude Sonnet 5.6
+- Thiago Valença @thijulio
+
 ## 0.1.6 (2026-12-30)
 
 ### 🩹 Fixes
