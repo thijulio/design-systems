@@ -82,6 +82,18 @@
   color: var(--ds-text-soft);
 }
 
+/* A phone: a long button label leaves the status no room beside it, so it goes underneath. */
+@media (width < 30rem) {
+  .control {
+    grid-template-columns: fit-content(100%);
+    row-gap: var(--ds-space-1);
+  }
+
+  .fileName {
+    grid-area: 2 / 1;
+  }
+}
+
 .hint,
 .error {
   font-size: var(--ds-size-caption);
