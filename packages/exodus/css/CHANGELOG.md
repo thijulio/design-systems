@@ -1,3 +1,15 @@
+## 0.1.5 (2026-12-30)
+
+### 🩹 Fixes
+
+- **primitives:** size the file button by its text and keep a link's colour on hover ([#60](https://github.com/thijulio/design-systems/pull/60))
+
+### ❤️ Thank You
+
+- Claude
+- Claude Opus 5.6
+- Thiago Valença @thijulio
+
 ## 0.1.4 (2026-12-26)
 
 ### 🚀 Features

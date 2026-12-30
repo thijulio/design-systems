@@ -1,6 +1,6 @@
 {
   "name": "@thijulio/faune-react",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": false,
   "type": "module",
   "files": [
@@ -79,6 +79,6 @@
     "directory": "packages/faune/react"
   },
   "dependencies": {
-    "@thijulio/primitives": "^0.1.5"
+    "@thijulio/primitives": "^0.1.6"
   }
 }
